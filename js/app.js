@@ -867,39 +867,73 @@
     }
   }
 
-  // ── Print-Only Full-Size Certificates Renderer ──────────────────────────
+  // ── Print-Only Full-Size Certificates & Event Photos (Last PDF Pages) ───
   function renderPrintCertificates() {
     const container = $("#printCertificatesSection");
     if (!container) return;
+
     const certs = DATA.experiences
       .filter((e) => Boolean(e.certificate))
       .map((e) => ({ ...e.certificate, eventTitle: e.title }));
 
-    if (!certs.length) {
+    // Collect unique event photos across all experiences (skipping certificates)
+    const seen = new Set();
+    const eventPhotos = [];
+    DATA.experiences.forEach((e) => {
+      const list = Array.isArray(e.photos) && e.photos.length
+        ? e.photos
+        : e.coverImage
+        ? [{ src: e.coverImage, caption: e.title }]
+        : [];
+      list.forEach((ph) => {
+        if (!ph?.src || seen.has(ph.src)) return;
+        seen.add(ph.src);
+        eventPhotos.push({
+          src: ph.src,
+          title: ph.caption || e.title,
+          subtitle: `${e.organization} · ${e.location}`
+        });
+      });
+    });
+
+    if (!certs.length && !eventPhotos.length) {
       container.innerHTML = "";
       return;
     }
 
     container.innerHTML = `
-      <div class="print-certs-head">
-        <span class="section-num">CERTIFICATES</span>
-        <h2 class="section-title">Certificates of Appreciation</h2>
-      </div>
-      <div class="print-certs-grid">
-        ${certs
-          .map(
-            (c, i) => `
-          <figure class="print-cert-item">
-            <div class="print-cert-frame" id="printCertFrame-${i}">
-              ${buildCertificateMarkup(c)}
-            </div>
-            <figcaption>
-              <strong>${esc(c.title)}</strong>
-              <span>${esc(c.issuer)} · ${esc(c.dateLabel)}</span>
-            </figcaption>
-          </figure>`
-          )
-          .join("")}
+      ${
+        certs.length
+          ? `<div class="print-certs-block">
+              <div class="print-certs-head">
+                <span class="section-num">CERTIFICATES</span>
+                <h2 class="section-title">Certificates of Appreciation</h2>
+              </div>
+              <div class="print-certs-grid">
+                ${certs
+                  .map(
+                    (c, i) => `
+                  <figure class="print-cert-item">
+                    <div class="print-cert-frame" id="printCertFrame-${i}">
+                      ${buildCertificateMarkup(c)}
+                    </div>
+                    <figcaption>
+                      <strong>${esc(c.title)}</strong>
+                      <span>${esc(c.issuer)} · ${esc(c.dateLabel)}</span>
+                    </figcaption>
+                  </figure>`
+                  )
+                  .join("")}
+              </div>
+            </div>`
+          : ""
+      }
+      <div class="print-photos-block" id="printPhotosBlock" hidden>
+        <div class="print-certs-head">
+          <span class="section-num">EVENT PHOTOS</span>
+          <h2 class="section-title">Captured Moments</h2>
+        </div>
+        <div class="print-certs-grid" id="printPhotosGrid"></div>
       </div>
     `;
 
@@ -913,6 +947,30 @@
             frame.innerHTML = "";
             frame.appendChild(img);
           }
+        },
+        () => {}
+      );
+    });
+
+    // Only append event photos that actually exist so no blank boxes appear in PDF
+    const photosBlock = $("#printPhotosBlock");
+    const photosGrid = $("#printPhotosGrid");
+    eventPhotos.forEach((ph) => {
+      loadImageWithFallback(
+        ph.src,
+        ph.title,
+        (img) => {
+          const fig = document.createElement("figure");
+          fig.className = "print-cert-item";
+          const frame = document.createElement("div");
+          frame.className = "print-cert-frame";
+          frame.appendChild(img);
+          const cap = document.createElement("figcaption");
+          cap.innerHTML = `<strong>${esc(ph.title)}</strong><span>${esc(ph.subtitle)}</span>`;
+          fig.appendChild(frame);
+          fig.appendChild(cap);
+          photosGrid?.appendChild(fig);
+          if (photosBlock) photosBlock.hidden = false;
         },
         () => {}
       );

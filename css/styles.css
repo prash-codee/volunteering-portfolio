@@ -2238,59 +2238,37 @@ code {
   }
 
   .experience-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
 
   .exp-card {
     border: 1px solid rgba(20, 28, 45, 0.16);
   }
 
-  /* Big, full, uncropped event & certificate images inside PDF tiles */
+  /* Keep Experience section clean text-only in PDF; all images & certificates appear at the end */
   .exp-cover,
   .exp-cover-cert {
-    height: auto;
-    min-height: 220px;
-    aspect-ratio: 16 / 9;
-    background: #f3f4f6 !important;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-  }
-
-  .exp-cover::after {
     display: none !important;
   }
 
-  .exp-cover img,
-  .exp-cover-cert img {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    max-height: 360px;
-    object-fit: contain;
-    object-position: center;
-    transform: none !important;
-    background: #f8fafc;
-  }
-
-  .exp-cover-content {
-    display: none !important;
-  }
-
-  .exp-cover-cert-fallback {
-    position: relative;
-    width: 100%;
-    height: 100%;
-  }
-
-  /* Dedicated full-size Certificates section visible ONLY in PDF */
+  /* Dedicated full-size Certificates & Event Photos at the very end of the PDF */
   .print-certificates-section {
     display: block !important;
     margin-top: 26px;
     padding-top: 10px;
     break-before: page;
     page-break-before: always;
+  }
+
+  .print-photos-block {
+    margin-top: 26px;
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-photos-block[hidden] {
+    display: none !important;
   }
 
   .print-certs-head {
