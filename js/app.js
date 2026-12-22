@@ -559,41 +559,6 @@
     });
   }
 
-  // ── Anime & Gaming Interests ────────────────────────────────────────────
-  let activeInterestFilter = "all";
-
-  function renderInterests() {
-    $("#interestsIntro").textContent = DATA.interestsIntro;
-    const grid = $("#interestsGrid");
-    const items = DATA.interests.filter((item) =>
-      activeInterestFilter === "all" ? true : item.category === activeInterestFilter
-    );
-
-    grid.innerHTML = items
-      .map(
-        (item) => `
-      <article class="card interest-card" style="--item-accent:${esc(item.accent || "#f0a22d")};">
-        <div class="interest-banner" data-interest-src="${esc(item.image || "")}">
-          <span class="interest-tag">${esc(item.tag)}</span>
-        </div>
-        <div class="interest-body">
-          <h3 class="interest-title">${esc(item.title)}</h3>
-          <p class="interest-note">${esc(item.note)}</p>
-        </div>
-      </article>`
-      )
-      .join("");
-
-    $$(".interest-banner", grid).forEach((banner) => {
-      loadImageWithFallback(
-        banner.dataset.interestSrc,
-        "",
-        (img) => banner.prepend(img),
-        () => {}
-      );
-    });
-  }
-
   // ── Lightbox ────────────────────────────────────────────────────────────
   let lightboxState = { mode: "gallery", items: [], index: 0 };
 
@@ -896,17 +861,12 @@
   renderExperiences();
   renderSkills();
   renderRoles();
-  renderInterests();
   renderContact();
   initModals();
 
   bindFilterBar("#experienceFilters", (filter) => {
     activeExpFilter = filter;
     renderExperiences();
-  });
-  bindFilterBar("#interestsFilters", (filter) => {
-    activeInterestFilter = filter;
-    renderInterests();
   });
 
   initNavigationAndScroll();

@@ -200,15 +200,15 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "pre-christmas-party",
-      title: "Pre-Christmas Party",
+      title: "Pre-Christmas Party – Loka Cafe",
       organization: "Katha & Kaudi",
       role: "Event Organiser & Media Volunteer",
       dateLabel: "Event Experience",
-      location: "Katha & Kaudi Event",
+      location: "Loka Cafe",
       categories: ["volunteering"],
       badge: "Live Event",
       summary:
-        "Helped organise and run the Katha & Kaudi Pre-Christmas Party while shooting event photos and videos to capture the celebration.",
+        "Helped organise and run the Katha & Kaudi Pre-Christmas Party at Loka Cafe while shooting event photos and videos to capture the celebration.",
       highlights: [
         "Assisted with organising, setup and on-ground support throughout the event.",
         "Shot photos and videos capturing highlights, activities and crowd moments.",
@@ -217,11 +217,11 @@ window.PORTFOLIO_DATA = {
       tags: ["Organising", "Photos & Videos", "Event Support", "Katha & Kaudi"],
       coverImage: "pics/events/pre-christmas-party.jpg",
       photos: [
-        { src: "pics/events/pre-christmas-party.jpg", caption: "Pre-Christmas Party" }
+        { src: "pics/events/pre-christmas-party.jpg", caption: "Pre-Christmas Party – Loka Cafe" }
       ],
       certificate: null,
       placeholderTone: "emerald",
-      placeholderLabel: "Pre-Christmas • K&K"
+      placeholderLabel: "Pre-Christmas • Loka Cafe"
     },
     {
       id: "mela-anime-japan-caravan",
@@ -322,88 +322,7 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
-  // ── 03 | ANIME & GAMING INTERESTS ───────────────────────────────────────
-  interestsIntro:
-    "I enjoy anime for its storytelling, characters and the communities that grow around it. I also enjoy gaming, especially multiplayer experiences with friends and immersive story-driven adventures.",
-  interests: [
-    // Favourite Anime
-    {
-      title: "Chainsaw Man",
-      category: "anime",
-      tag: "Favourite Anime",
-      note: "High-energy storytelling, unforgettable tone and raw character arcs.",
-      image: "pics/gallery/anime-chainsaw-man.jpg",
-      accent: "#e55b2c"
-    },
-    {
-      title: "Demon Slayer",
-      category: "anime",
-      tag: "Favourite Anime",
-      note: "Stunning animation, emotional battles and strong bonds between characters.",
-      image: "pics/gallery/anime-demon-slayer.jpg",
-      accent: "#2ca58d"
-    },
-    {
-      title: "A Silent Voice",
-      category: "anime",
-      tag: "Favourite Anime",
-      note: "A deeply moving story about empathy, growth and connection.",
-      image: "pics/gallery/anime-a-silent-voice.jpg",
-      accent: "#5b8def"
-    },
-    // Favourite Characters
-    {
-      title: "Denji",
-      category: "character",
-      tag: "Chainsaw Man",
-      note: "Honest, chaotic and determined in his own uniquely relatable way.",
-      image: "pics/gallery/char-denji.jpg",
-      accent: "#e59524"
-    },
-    {
-      title: "Inosuke Hashibira",
-      category: "character",
-      tag: "Demon Slayer",
-      note: "Wild energy, fierce loyalty and hilarious bravado.",
-      image: "pics/gallery/char-inosuke.jpg",
-      accent: "#3b82f6"
-    },
-    // Gaming Interests
-    {
-      title: "Valorant",
-      category: "gaming",
-      tag: "Multiplayer FPS",
-      note: "Tactical team play, sharp callouts and competitive matches with friends.",
-      image: "pics/gallery/game-valorant.jpg",
-      accent: "#ef4444"
-    },
-    {
-      title: "Minecraft",
-      category: "gaming",
-      tag: "Sandbox",
-      note: "Creative building, relaxed multiplayer sessions and endless ideas.",
-      image: "pics/gallery/game-minecraft.jpg",
-      accent: "#22c55e"
-    },
-    {
-      title: "Valheim",
-      category: "gaming",
-      tag: "Survival Co-op",
-      note: "Exploring vast worlds and surviving together as a team.",
-      image: "pics/gallery/game-valheim.jpg",
-      accent: "#f59e0b"
-    },
-    {
-      title: "Story-based & Adventure Games",
-      category: "gaming",
-      tag: "Genre Focus",
-      note: "Immersive narratives, memorable worlds and character-driven journeys.",
-      image: "pics/gallery/game-adventure.jpg",
-      accent: "#a855f7"
-    }
-  ],
-
-  // ── 04 | PREFERRED VOLUNTEERING ROLES ───────────────────────────────────
+  // ── 03 | PREFERRED VOLUNTEERING ROLES ───────────────────────────────────
   preferredRolesNote:
     "I am flexible and happy to contribute wherever the organising team needs assistance.",
   preferredRoles: [
