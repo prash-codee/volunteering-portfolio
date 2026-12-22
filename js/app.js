@@ -136,7 +136,6 @@
         <div class="avatar-fallback">
           <div class="avatar-initials">${esc(p.initials)}</div>
           <p class="avatar-fallback-title">${esc(p.fullName)}</p>
-          <p class="avatar-fallback-hint">Add photo at ${esc(p.avatarImage)}</p>
         </div>
       `;
     };
@@ -151,9 +150,10 @@
     );
 
     // Stats strip
+    const certCount = DATA.experiences.filter((e) => Boolean(e.certificate)).length;
     const stats = [
       { value: DATA.experiences.length, label: "Experiences" },
-      { value: DATA.certificates.length, label: "Certificates" },
+      { value: certCount, label: "Certificates" },
       { value: DATA.skills.length, label: "Core Skills" },
       { value: DATA.preferredRoles.length, label: "Target Roles" }
     ];
@@ -264,7 +264,7 @@
         <div class="exp-cover" data-tone="${esc(exp.placeholderTone || "amber")}" data-cover-src="${esc(exp.coverImage || "")}">
           <div class="exp-cover-content">
             <span class="exp-badge">
-              ${exp.certificateId ? ICONS.award : ""}
+              ${exp.certificate ? ICONS.award : ""}
               <span>${esc(exp.badge)}</span>
             </span>
             <span class="exp-cover-label">${esc(exp.placeholderLabel || exp.organization)}</span>
@@ -310,11 +310,9 @@
     const exp = DATA.experiences.find((e) => e.id === expId);
     if (!exp) return;
 
-    const modal = $("#experienceModal");
     const body = $("#experienceModalBody");
-    const linkedCert = exp.certificateId
-      ? DATA.certificates.find((c) => c.id === exp.certificateId)
-      : null;
+    const cert = exp.certificate || null;
+    const photos = Array.isArray(exp.photos) ? exp.photos : [];
 
     body.innerHTML = `
       <div class="modal-cover exp-cover" data-tone="${esc(exp.placeholderTone || "amber")}" id="expModalCover" style="height:auto; align-items:center; justify-content:center;">
@@ -336,10 +334,22 @@
         ${exp.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
       </div>
       ${
-        linkedCert
-          ? `<div style="margin-top:20px;">
-              <button type="button" class="btn btn-primary btn-sm" id="modalViewCertBtn">
-                ${ICONS.award}<span>View Certificate</span>
+        photos.length
+          ? `<div class="modal-section" id="expPhotosSection" hidden>
+              <h3 class="modal-section-label">Event Photos</h3>
+              <div class="modal-photos-grid" id="expPhotosGrid"></div>
+            </div>`
+          : ""
+      }
+      ${
+        cert
+          ? `<div class="modal-section">
+              <h3 class="modal-section-label">Certificate of Appreciation</h3>
+              <button type="button" class="modal-cert-card" id="expModalCertBtn" aria-label="Expand ${esc(cert.title)}">
+                <div class="cert-preview" id="expModalCertPreview">
+                  ${buildCertificateMarkup(cert)}
+                </div>
+                <span class="modal-cert-hint">Click to view full size ↗</span>
               </button>
             </div>`
           : ""
@@ -359,18 +369,63 @@
       () => {}
     );
 
-    if (linkedCert) {
-      $("#modalViewCertBtn")?.addEventListener("click", () => {
-        closeModal("experienceModal");
-        const certIndex = DATA.certificates.findIndex((c) => c.id === linkedCert.id);
-        openCertificateLightbox(Math.max(0, certIndex));
+    // Populate any uploaded event photos inside the experience modal
+    if (photos.length) {
+      const loadedPhotos = [];
+      const section = $("#expPhotosSection");
+      const grid = $("#expPhotosGrid");
+
+      photos.forEach((photo) => {
+        loadImageWithFallback(
+          photo.src,
+          photo.caption || exp.title,
+          (img) => {
+            const idx = loadedPhotos.length;
+            loadedPhotos.push({
+              title: exp.title,
+              caption: photo.caption || exp.title,
+              src: photo.src
+            });
+            const tile = document.createElement("button");
+            tile.type = "button";
+            tile.className = "modal-photo-tile";
+            tile.setAttribute("aria-label", `View ${photo.caption || exp.title}`);
+            tile.appendChild(img);
+            tile.addEventListener("click", () => {
+              openCustomLightbox(loadedPhotos, idx, "gallery");
+            });
+            grid?.appendChild(tile);
+            if (section) section.hidden = false;
+          },
+          () => {}
+        );
+      });
+    }
+
+    // Populate & wire inline certificate preview inside the experience modal
+    if (cert) {
+      loadImageWithFallback(
+        cert.image,
+        cert.title,
+        (img) => {
+          const preview = $("#expModalCertPreview");
+          if (preview) {
+            preview.innerHTML = "";
+            preview.appendChild(img);
+          }
+        },
+        () => {}
+      );
+
+      $("#expModalCertBtn")?.addEventListener("click", () => {
+        openCustomLightbox([cert], 0, "certificate");
       });
     }
 
     openModal("experienceModal");
   }
 
-  // ── Certificates ────────────────────────────────────────────────────────
+  // ── Certificate Preview Helper (Used inside Experience Modals) ──────────
   function buildCertificateMarkup(cert) {
     if (cert.style === "animetro") {
       return `
@@ -404,53 +459,6 @@
         <div class="cert-mock-sig">${esc(cert.signature)}</div>
       </div>
     `;
-  }
-
-  function renderCertificates() {
-    const grid = $("#certificatesGrid");
-    grid.innerHTML = DATA.certificates
-      .map(
-        (cert, idx) => `
-      <article class="card cert-card" data-cert-index="${idx}" tabindex="0" role="button" aria-label="Open ${esc(cert.title)}">
-        <div class="cert-preview" id="certPreview-${esc(cert.id)}">
-          ${buildCertificateMarkup(cert)}
-        </div>
-        <div class="cert-info">
-          <div>
-            <h3 class="cert-title">${esc(cert.title)}</h3>
-            <p class="cert-sub">${esc(cert.issuer)} · ${esc(cert.dateLabel)}</p>
-          </div>
-          <span class="cert-action">Open ↗</span>
-        </div>
-      </article>`
-      )
-      .join("");
-
-    DATA.certificates.forEach((cert) => {
-      loadImageWithFallback(
-        cert.image,
-        cert.title,
-        (img) => {
-          const preview = $(`#certPreview-${cert.id}`);
-          if (preview) {
-            preview.innerHTML = "";
-            preview.appendChild(img);
-          }
-        },
-        () => {}
-      );
-    });
-
-    $$("[data-cert-index]", grid).forEach((card) => {
-      const open = () => openCertificateLightbox(Number(card.dataset.certIndex));
-      card.addEventListener("click", open);
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          open();
-        }
-      });
-    });
   }
 
   // ── Skills & Preferred Roles ────────────────────────────────────────────
@@ -559,7 +567,7 @@
   // ── Gallery & Lightbox ──────────────────────────────────────────────────
   let activeGalleryFilter = "all";
   let currentGalleryItems = [];
-  let lightboxState = { mode: null, index: 0 };
+  let lightboxState = { mode: "gallery", items: [], index: 0 };
 
   function renderGallery() {
     const grid = $("#galleryGrid");
@@ -605,36 +613,33 @@
     });
   }
 
-  function openCertificateLightbox(index) {
-    lightboxState = { mode: "certificates", index };
+  function openCustomLightbox(items, index, mode = "gallery") {
+    lightboxState = { mode, items, index };
     renderLightbox();
     openModal("lightboxModal");
   }
 
   function openGalleryLightbox(index) {
-    lightboxState = { mode: "gallery", index };
-    renderLightbox();
-    openModal("lightboxModal");
+    openCustomLightbox(currentGalleryItems, index, "gallery");
   }
 
   function renderLightbox() {
     const body = $("#lightboxBody");
-    const list =
-      lightboxState.mode === "certificates" ? DATA.certificates : currentGalleryItems;
+    const list = lightboxState.items || [];
     if (!list.length) return;
 
     const item = list[lightboxState.index];
     $("#lightboxPrev").style.visibility = list.length > 1 ? "visible" : "hidden";
     $("#lightboxNext").style.visibility = list.length > 1 ? "visible" : "hidden";
 
-    if (lightboxState.mode === "certificates") {
+    if (lightboxState.mode === "certificate") {
       body.innerHTML = `
         <div class="lightbox-cert-wrap" id="lbCertWrap">
           ${buildCertificateMarkup(item)}
         </div>
         <div class="lightbox-caption">
           <h3 id="lightboxTitle">${esc(item.title)}</h3>
-          <p>${esc(item.issuer)} · ${esc(item.dateLabel)} (${lightboxState.index + 1}/${list.length})</p>
+          <p>${esc(item.issuer)} · ${esc(item.dateLabel)}</p>
         </div>
       `;
       loadImageWithFallback(
@@ -679,8 +684,7 @@
   }
 
   function stepLightbox(delta) {
-    const list =
-      lightboxState.mode === "certificates" ? DATA.certificates : currentGalleryItems;
+    const list = lightboxState.items || [];
     if (list.length <= 1) return;
     lightboxState.index = (lightboxState.index + delta + list.length) % list.length;
     renderLightbox();
@@ -813,9 +817,11 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        $$(".modal-backdrop").forEach((m) => {
-          if (!m.hidden) closeModal(m.id);
-        });
+        if (!$("#lightboxModal").hidden) {
+          closeModal("lightboxModal");
+        } else if (!$("#experienceModal").hidden) {
+          closeModal("experienceModal");
+        }
       }
       if (!$("#lightboxModal").hidden) {
         if (e.key === "ArrowLeft") stepLightbox(-1);
@@ -908,7 +914,6 @@
   renderHero();
   renderAbout();
   renderExperiences();
-  renderCertificates();
   renderSkills();
   renderRoles();
   renderInterests();

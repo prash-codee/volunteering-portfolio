@@ -74,7 +74,7 @@ window.PORTFOLIO_DATA = {
 
   // ── 01 | VOLUNTEERING EXPERIENCE & INTERNSHIPS ──────────────────────────
   // Categories available for filters: "volunteering", "tech", "internship"
-  // Tip: Set `categories` as an array so one entry can match multiple filters.
+  // Each experience holds its own coverImage, photos[] list, and optional certificate{}.
   experiences: [
     {
       id: "animetro-minna-bazaar",
@@ -85,7 +85,6 @@ window.PORTFOLIO_DATA = {
       location: "Bhubaneswar",
       categories: ["volunteering", "tech"],
       badge: "Certificate of Appreciation",
-      certificateId: "cert-animetro",
       summary:
         "Contributed to event activities and supported the team in bringing Minna Bazaar to life for the anime community. As part of the tech team, operated computers to play music, videos and slideshows during the event.",
       highlights: [
@@ -96,6 +95,20 @@ window.PORTFOLIO_DATA = {
       ],
       tags: ["Tech Team", "Media Playback", "Anime Event", "Event Operations"],
       coverImage: "pics/events/animetro-minna-bazaar.jpg",
+      photos: [
+        { src: "pics/events/animetro-minna-bazaar.jpg", caption: "AniMetro – Minna Bazaar" }
+      ],
+      certificate: {
+        title: "Certificate of Appreciation — AniMetro Minna Bazaar",
+        issuer: "AniMetro & Minna Bazaar",
+        recipient: "Prasad Kumar Panda",
+        dateLabel: "AniMetro • Minna Bazaar",
+        description:
+          "For being an invaluable nakama in bringing Minna Bazaar to life. Your passion and dedication helped create an unforgettable experience for the anime community.",
+        signature: "Arigatou Gozaimasu!",
+        style: "animetro",
+        image: "pics/certificates/animetro-certificate.jpeg"
+      },
       placeholderTone: "amber",
       placeholderLabel: "AniMetro • Tech Team"
     },
@@ -108,7 +121,6 @@ window.PORTFOLIO_DATA = {
       location: "Riseway Studio",
       categories: ["internship"],
       badge: "Certificate of Appreciation",
-      certificateId: "cert-riseway",
       summary:
         "Successfully completed a 3-month internship at Riseway Studio, contributing to AniMetro, the studio's flagship IP.",
       highlights: [
@@ -119,6 +131,20 @@ window.PORTFOLIO_DATA = {
       ],
       tags: ["Internship", "3 Months", "AniMetro IP", "Creative Studio"],
       coverImage: "pics/events/riseway-studio.jpg",
+      photos: [
+        { src: "pics/events/riseway-studio.jpg", caption: "Riseway Studio Internship" }
+      ],
+      certificate: {
+        title: "Certificate of Appreciation — Riseway Studio Internship",
+        issuer: "Riseway Studio",
+        recipient: "Prasad Kumar Panda",
+        dateLabel: "May – August 2026",
+        description:
+          "Has successfully completed a 3-month internship at Riseway Studio, contributing to AniMetro, our flagship IP from May–August 2026.",
+        signature: "Farzaan Alli, Founder",
+        style: "riseway",
+        image: "pics/certificates/riseway-internship.jpeg"
+      },
       placeholderTone: "slate",
       placeholderLabel: "Riseway Studio • 2026"
     },
@@ -131,7 +157,6 @@ window.PORTFOLIO_DATA = {
       location: "DLF Tower",
       categories: ["volunteering"],
       badge: "Live Event",
-      certificateId: null,
       summary:
         "Supported event arrangements, interacted with visitors and helped capture moments from the Halloween-themed event.",
       highlights: [
@@ -141,6 +166,10 @@ window.PORTFOLIO_DATA = {
       ],
       tags: ["Event Support", "Visitor Interaction", "Event Moments"],
       coverImage: "pics/events/halloween-dlf-tower.jpg",
+      photos: [
+        { src: "pics/events/halloween-dlf-tower.jpg", caption: "Halloween Event – DLF Tower" }
+      ],
+      certificate: null,
       placeholderTone: "violet",
       placeholderLabel: "Halloween • DLF Tower"
     },
@@ -153,7 +182,6 @@ window.PORTFOLIO_DATA = {
       location: "Loka Cafe",
       categories: ["volunteering"],
       badge: "Live Event",
-      certificateId: null,
       summary:
         "Assisted with event-related activities and captured moments, gaining further experience in a live event environment.",
       highlights: [
@@ -163,8 +191,72 @@ window.PORTFOLIO_DATA = {
       ],
       tags: ["Live Event", "Community", "Event Moments"],
       coverImage: "pics/events/diwali-loka-cafe.jpg",
+      photos: [
+        { src: "pics/events/diwali-loka-cafe.jpg", caption: "Diwali Party – Loka Cafe" }
+      ],
+      certificate: null,
       placeholderTone: "warm",
       placeholderLabel: "Diwali • Loka Cafe"
+    },
+    {
+      id: "pre-christmas-party",
+      title: "Pre-Christmas Party",
+      organization: "Katha & Kaudi",
+      role: "Event Organiser & Media Volunteer",
+      dateLabel: "Event Experience",
+      location: "Katha & Kaudi Event",
+      categories: ["volunteering"],
+      badge: "Live Event",
+      summary:
+        "Helped organise and run the Katha & Kaudi Pre-Christmas Party while shooting event photos and videos to capture the celebration.",
+      highlights: [
+        "Assisted with organising, setup and on-ground support throughout the event.",
+        "Shot photos and videos capturing highlights, activities and crowd moments.",
+        "Collaborated closely with the Katha & Kaudi team to keep the party running smoothly."
+      ],
+      tags: ["Organising", "Photos & Videos", "Event Support", "Katha & Kaudi"],
+      coverImage: "pics/events/pre-christmas-party.jpg",
+      photos: [
+        { src: "pics/events/pre-christmas-party.jpg", caption: "Pre-Christmas Party" }
+      ],
+      certificate: null,
+      placeholderTone: "emerald",
+      placeholderLabel: "Pre-Christmas • K&K"
+    },
+    {
+      id: "mela-anime-japan-caravan",
+      title: "Mela! Mela! Anime Japan Caravan",
+      organization: "Riseway Studio • AniMetro",
+      role: "AniMetro Volunteer | Community Supporter",
+      dateLabel: "Certificate Awarded",
+      location: "Community Event",
+      categories: ["volunteering"],
+      badge: "Certificate of Appreciation",
+      summary:
+        "Volunteered with AniMetro and served as a Community Supporter for Mela! Mela! Anime Japan Caravan, recognised by Riseway Studio.",
+      highlights: [
+        "Volunteered as part of the AniMetro team for the event.",
+        "Served as a Community Supporter for Mela! Mela! Anime Japan Caravan.",
+        "Awarded a Certificate of Appreciation from Riseway Studio."
+      ],
+      tags: ["AniMetro", "Community Supporter", "Anime Event"],
+      coverImage: "pics/events/mela-anime-japan-caravan.jpg",
+      photos: [
+        { src: "pics/events/mela-anime-japan-caravan.jpg", caption: "Mela! Mela! Anime Japan Caravan" }
+      ],
+      certificate: {
+        title: "Certificate of Appreciation — Mela! Mela! Anime Japan Caravan",
+        issuer: "Riseway Studio",
+        recipient: "Prasad Kumar Panda",
+        dateLabel: "AniMetro • Community Supporter",
+        description:
+          "For volunteering in AniMetro and serving as a Community Supporter for Mela! Mela! Anime Japan Caravan.",
+        signature: "Riseway Studio",
+        style: "riseway",
+        image: "pics/certificates/mela-anime-japan-caravan.jpg"
+      },
+      placeholderTone: "amber",
+      placeholderLabel: "Mela! Mela! Caravan"
     }
 
     /*
@@ -178,7 +270,6 @@ window.PORTFOLIO_DATA = {
      *   location: "Venue / City",
      *   categories: ["volunteering"], // options: "volunteering", "tech", "internship"
      *   badge: "Live Event",
-     *   certificateId: null, // or match an id from certificates[]
      *   summary: "Short 1-2 sentence overview.",
      *   highlights: [
      *     "First responsibility or highlight.",
@@ -186,66 +277,13 @@ window.PORTFOLIO_DATA = {
      *   ],
      *   tags: ["Tag 1", "Tag 2"],
      *   coverImage: "pics/events/your-event.jpg",
+     *   photos: [
+     *     { src: "pics/events/your-event.jpg", caption: "Main shot" },
+     *     { src: "pics/events/your-event-2.jpg", caption: "Another moment" }
+     *   ],
+     *   certificate: null, // or { title, issuer, recipient, dateLabel, description, signature, style, image }
      *   placeholderTone: "amber", // amber | slate | violet | warm | emerald
      *   placeholderLabel: "Short Label"
-     * }
-     */
-  ],
-
-  // ── CERTIFICATES ────────────────────────────────────────────────────────
-  certificates: [
-    {
-      id: "cert-animetro",
-      title: "Certificate of Appreciation — AniMetro Minna Bazaar",
-      issuer: "AniMetro & Minna Bazaar",
-      recipient: "Prasad Kumar Panda",
-      dateLabel: "AniMetro • Minna Bazaar",
-      description:
-        "For being an invaluable nakama in bringing Minna Bazaar to life. Your passion and dedication helped create an unforgettable experience for the anime community.",
-      signature: "Arigatou Gozaimasu!",
-      style: "animetro",
-      // Drop the exported certificate image here to show the original scan automatically:
-      image: "pics/certificates/animetro-certificate.png"
-    },
-    {
-      id: "cert-riseway",
-      title: "Certificate of Appreciation — Riseway Studio Internship",
-      issuer: "Riseway Studio",
-      recipient: "Prasad Kumar Panda",
-      dateLabel: "May – August 2026",
-      description:
-        "Has successfully completed a 3-month internship at Riseway Studio, contributing to AniMetro, our flagship IP from May–August 2026.",
-      signature: "Farzaan Alli, Founder",
-      style: "riseway",
-      // Drop the exported certificate image here to show the original scan automatically:
-      image: "pics/certificates/riseway-internship.png"
-    },
-    {
-      id: "cert-mela-caravan",
-      title: "Certificate of Appreciation — Mela! Mela! Anime Japan Caravan",
-      issuer: "Riseway Studio",
-      recipient: "Prasad Kumar Panda",
-      dateLabel: "AniMetro • Community Supporter",
-      description:
-        "For volunteering in AniMetro and serving as a Community Supporter for Mela! Mela! Anime Japan Caravan.",
-      signature: "Riseway Studio",
-      style: "riseway",
-      // Drop the exported certificate image here to show the original scan automatically:
-      image: "pics/certificates/mela-anime-japan-caravan.png"
-    }
-
-    /*
-     * ── COPY & PASTE TEMPLATE: ADD NEW CERTIFICATE ──
-     * {
-     *   id: "cert-new",
-     *   title: "Certificate Title",
-     *   issuer: "Organisation Name",
-     *   recipient: "Prasad Kumar Panda",
-     *   dateLabel: "Month Year",
-     *   description: "Citation text from the certificate.",
-     *   signature: "Issued by / Name",
-     *   style: "riseway", // "animetro" (dark gold) or "riseway" (crisp white editorial)
-     *   image: "pics/certificates/new-certificate.png"
      * }
      */
   ],
@@ -423,8 +461,7 @@ window.PORTFOLIO_DATA = {
   },
 
   // ── GALLERY (MAPPED TO pics/ SUBFOLDERS) ────────────────────────────────
-  // Drop matching files into `pics/` and they will automatically appear here!
-  // Categories: "events", "certificates", "behind-the-scenes"
+  // Categories: "events", "behind-the-scenes"
   gallery: [
     {
       id: "gal-animetro",
@@ -451,28 +488,20 @@ window.PORTFOLIO_DATA = {
       folderHint: "pics/events/diwali-loka-cafe.jpg"
     },
     {
-      id: "gal-cert-animetro",
-      title: "AniMetro Certificate",
-      caption: "Certificate of Appreciation — Minna Bazaar.",
-      category: "certificates",
-      src: "pics/certificates/animetro-certificate.png",
-      folderHint: "pics/certificates/animetro-certificate.png"
+      id: "gal-pre-christmas",
+      title: "Pre-Christmas Party",
+      caption: "Katha & Kaudi — organising support, photos & videos.",
+      category: "events",
+      src: "pics/events/pre-christmas-party.jpg",
+      folderHint: "pics/events/pre-christmas-party.jpg"
     },
     {
-      id: "gal-cert-riseway",
-      title: "Riseway Studio Certificate",
-      caption: "3-Month Internship Certificate — May–August 2026.",
-      category: "certificates",
-      src: "pics/certificates/riseway-internship.png",
-      folderHint: "pics/certificates/riseway-internship.png"
-    },
-    {
-      id: "gal-cert-mela-caravan",
-      title: "Mela! Mela! Anime Japan Caravan Certificate",
-      caption: "Riseway Studio — AniMetro Volunteer & Community Supporter.",
-      category: "certificates",
-      src: "pics/certificates/mela-anime-japan-caravan.png",
-      folderHint: "pics/certificates/mela-anime-japan-caravan.png"
+      id: "gal-mela-caravan",
+      title: "Mela! Mela! Anime Japan Caravan",
+      caption: "AniMetro volunteer & Community Supporter.",
+      category: "events",
+      src: "pics/events/mela-anime-japan-caravan.jpg",
+      folderHint: "pics/events/mela-anime-japan-caravan.jpg"
     },
     {
       id: "gal-bts-1",
@@ -489,7 +518,7 @@ window.PORTFOLIO_DATA = {
      *   id: "gal-new-1",
      *   title: "Photo Title",
      *   caption: "Short caption about the moment.",
-     *   category: "events", // "events" | "certificates" | "behind-the-scenes"
+     *   category: "events", // "events" | "behind-the-scenes"
      *   src: "pics/events/my-photo.jpg",
      *   folderHint: "pics/events/my-photo.jpg"
      * }
