@@ -219,6 +219,19 @@ window.PORTFOLIO_DATA = {
       style: "riseway",
       // Drop the exported certificate image here to show the original scan automatically:
       image: "pics/certificates/riseway-internship.png"
+    },
+    {
+      id: "cert-mela-caravan",
+      title: "Certificate of Appreciation — Mela! Mela! Anime Japan Caravan",
+      issuer: "Riseway Studio",
+      recipient: "Prasad Kumar Panda",
+      dateLabel: "AniMetro • Community Supporter",
+      description:
+        "For volunteering in AniMetro and serving as a Community Supporter for Mela! Mela! Anime Japan Caravan.",
+      signature: "Riseway Studio",
+      style: "riseway",
+      // Drop the exported certificate image here to show the original scan automatically:
+      image: "pics/certificates/mela-anime-japan-caravan.png"
     }
 
     /*
@@ -454,9 +467,17 @@ window.PORTFOLIO_DATA = {
       folderHint: "pics/certificates/riseway-internship.png"
     },
     {
+      id: "gal-cert-mela-caravan",
+      title: "Mela! Mela! Anime Japan Caravan Certificate",
+      caption: "Riseway Studio — AniMetro Volunteer & Community Supporter.",
+      category: "certificates",
+      src: "pics/certificates/mela-anime-japan-caravan.png",
+      folderHint: "pics/certificates/mela-anime-japan-caravan.png"
+    },
+    {
       id: "gal-bts-1",
       title: "Behind the Scenes",
-      caption: "Drop future event setups, team selfies or tech desk shots here.",
+      caption: "Event setups, team moments and tech desk highlights.",
       category: "behind-the-scenes",
       src: "pics/gallery/behind-the-scenes-01.jpg",
       folderHint: "pics/gallery/behind-the-scenes-01.jpg"

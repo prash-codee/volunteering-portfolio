@@ -257,10 +257,9 @@
       activeExpFilter === "all" ? true : exp.categories.includes(activeExpFilter)
     );
 
-    grid.innerHTML =
-      items
-        .map(
-          (exp) => `
+    grid.innerHTML = items
+      .map(
+        (exp) => `
       <button type="button" class="card exp-card" data-exp-id="${esc(exp.id)}">
         <div class="exp-cover" data-tone="${esc(exp.placeholderTone || "amber")}" data-cover-src="${esc(exp.coverImage || "")}">
           <div class="exp-cover-content">
@@ -288,20 +287,8 @@
           </div>
         </div>
       </button>`
-        )
-        .join("") +
-      (activeExpFilter === "all"
-        ? `
-      <div class="card exp-card-future">
-        <div>
-          <div class="future-icon">+</div>
-          <h3 class="exp-title">Next Event Loading...</h3>
-          <p class="exp-summary" style="margin: 8px 0 0;">
-            Adding more events soon! Edit <code>js/data.js</code> to drop in new volunteering roles and photos.
-          </p>
-        </div>
-      </div>`
-        : "");
+      )
+      .join("");
 
     // Hydrate cover photos if present
     $$(".exp-cover", grid).forEach((cover) => {
@@ -333,7 +320,6 @@
       <div class="modal-cover exp-cover" data-tone="${esc(exp.placeholderTone || "amber")}" id="expModalCover" style="height:auto; align-items:center; justify-content:center;">
         <div style="position:relative; z-index:1; text-align:center; padding:20px; color:#f3f5f8;">
           <span class="exp-cover-label">${esc(exp.placeholderLabel || exp.organization)}</span>
-          <p style="margin:6px 0 0; font-family:var(--font-mono); font-size:0.72rem; opacity:0.7;">Photo slot: ${esc(exp.coverImage || "pics/events/")}</p>
         </div>
       </div>
       <div class="exp-meta-line">
@@ -406,7 +392,7 @@
     return `
       <div class="cert-mock cert-mock-riseway">
         <div class="cert-mock-top">
-          <span>Riseway Studio</span>
+          <span>${esc(cert.issuer)}</span>
           <span>${esc(cert.dateLabel)}</span>
         </div>
         <div>
@@ -588,7 +574,7 @@
         <div class="gallery-placeholder" id="galSlot-${esc(item.id)}">
           <div class="gallery-placeholder-icon">${ICONS.image}</div>
           <span class="gallery-placeholder-title">${esc(item.title)}</span>
-          <span class="gallery-placeholder-path">${esc(item.folderHint || item.src)}</span>
+          <span class="gallery-placeholder-path">Photo coming soon</span>
         </div>
         <div class="gallery-overlay">
           <strong>${esc(item.title)}</strong>
@@ -669,7 +655,7 @@
           <div class="gallery-placeholder">
             <div class="gallery-placeholder-icon">${ICONS.image}</div>
             <span class="gallery-placeholder-title">${esc(item.title)}</span>
-            <span class="gallery-placeholder-path">Drop image at ${esc(item.folderHint || item.src)}</span>
+            <span class="gallery-placeholder-path">Photo coming soon</span>
           </div>
         </div>
         <div class="lightbox-caption">

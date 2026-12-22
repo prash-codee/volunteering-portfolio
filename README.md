@@ -39,7 +39,7 @@ volunteering-portfolio/
 Drop images into the matching subfolder inside [`pics/`](pics/README.md). If you use the default filenames listed above, they appear automatically on refresh — no code changes needed!
 
 ## Publishing on GitHub Pages
-1. Push this folder to your GitHub repository (`prasad692007/volunteering-portfolio`).
+1. Push this folder to your GitHub repository (`prash-codee/volunteering-portfolio`).
 2. Go to **Settings → Pages**.
 3. Under **Build and deployment**, select branch `main` and folder `/ (root)`, then click **Save**.
-4. Your interactive portfolio will be live at `https://prasad692007.github.io/volunteering-portfolio/`.
+4. Your interactive portfolio will be live at `https://prash-codee.github.io/volunteering-portfolio/`.

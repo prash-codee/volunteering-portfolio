@@ -8,7 +8,7 @@ Drop all your portfolio images into the matching subfolder below, then add the f
 | --- | --- | --- |
 | `pics/profile/` | Your headshot or avatar for the Hero / About section | `avatar.jpg`, `hero-banner.jpg` |
 | `pics/events/` | Event photos (behind-the-scenes, tech desk, crowd, team) | `animetro-1.jpg`, `halloween-dlf.jpg`, `diwali-loka.jpg` |
-| `pics/certificates/` | Scans or exports of your certificates | `animetro-certificate.png`, `riseway-internship.png` |
+| `pics/certificates/` | Scans or exports of your certificates | `animetro-certificate.png`, `riseway-internship.png`, `mela-anime-japan-caravan.png` |
 | `pics/gallery/` | Extra snapshots, booth pics, gaming setups, community moments | `moment-01.jpg`, `setup-01.jpg` |
 
 ## Tips
