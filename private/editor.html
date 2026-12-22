@@ -628,7 +628,7 @@
           setLog("Loading live portfolio data from GitHub...");
           const res = await fetch("/api/load", { credentials: "same-origin" });
           if (res.status === 401) {
-            window.location.href = "/admin.html";
+            window.location.href = "/admin";
             return;
           }
           const json = await res.json();
@@ -670,7 +670,7 @@
               })
             });
             if (res.status === 401) {
-              window.location.href = "/admin.html";
+              window.location.href = "/admin";
               return;
             }
             const json = await res.json();
@@ -690,7 +690,7 @@
             })
           });
           if (res.status === 401) {
-            window.location.href = "/admin.html";
+            window.location.href = "/admin";
             return;
           }
           const json = await res.json();

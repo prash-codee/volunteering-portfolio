@@ -26,7 +26,7 @@ module.exports = function handler(req, res) {
   <div class="box">
     <h1>Access Prohibited</h1>
     <p>Please sign in with the authorized Google account to open the portfolio editor.</p>
-    <a href="/admin.html">Go to Sign In</a>
+    <a href="/admin">Go to Sign In</a>
   </div>
 </body>
 </html>`);
