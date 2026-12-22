@@ -48,6 +48,20 @@
         <button
           type="button"
           class="icon-btn"
+          id="headerDownloadPdf"
+          aria-label="Download portfolio as PDF"
+          title="Download as PDF"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
           id="themeToggle"
           aria-label="Switch to light mode"
           title="Toggle Light / Dark theme"
@@ -128,6 +142,14 @@
               </svg>
             </a>
             <a href="#contact" class="btn btn-secondary">Connect With Me</a>
+            <button type="button" class="btn btn-ghost" id="heroDownloadPdf">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download PDF</span>
+            </button>
           </div>
 
           <div class="hero-quick-contact" id="heroQuickContact">
@@ -243,6 +265,10 @@
             <div class="roles-detail card" id="rolesDetail" role="tabpanel">
               <!-- Populated by JS -->
             </div>
+          </div>
+
+          <div class="print-roles-list" id="printRolesList" aria-hidden="true">
+            <!-- Full roles summary shown when printing/saving as PDF -->
           </div>
         </div>
       </div>

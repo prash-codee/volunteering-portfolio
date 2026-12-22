@@ -2115,3 +2115,178 @@ code {
     transform: none;
   }
 }
+
+/* ── Print / Download as PDF Layout ──────────────────────────────────────── */
+.print-roles-list {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #161f2f !important;
+    font-size: 11.5px;
+    line-height: 1.48;
+  }
+
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    --bg: #ffffff;
+    --bg-elevated: #f5f7fa;
+    --surface: #ffffff;
+    --surface-solid: #ffffff;
+    --border: rgba(20, 28, 45, 0.14);
+    --border-strong: rgba(20, 28, 45, 0.22);
+    --text: #161f2f;
+    --text-muted: #4b5563;
+    --text-subtle: #6b7280;
+    --accent: #c8760d;
+    --accent-strong: #a35e07;
+    --accent-soft: rgba(212, 128, 22, 0.1);
+    --accent-border: rgba(212, 128, 22, 0.35);
+    --accent-contrast: #ffffff;
+  }
+
+  .scroll-progress,
+  .bg-grid,
+  .bg-glow,
+  .site-header,
+  .hero-cta-row,
+  .hero-rotating-wrap,
+  .filter-bar,
+  .exp-footer,
+  .roles-interactive,
+  .invite-builder,
+  .back-to-top,
+  .modal-backdrop,
+  .toast-container,
+  .site-footer .footer-note,
+  .contact-card .icon-btn {
+    display: none !important;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .section {
+    padding: 18px 0;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero {
+    padding-top: 6px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid rgba(212, 128, 22, 0.35);
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .hero-title {
+    font-size: 2.35rem;
+  }
+
+  .avatar-card {
+    padding: 10px;
+    box-shadow: none;
+  }
+
+  .avatar-frame {
+    aspect-ratio: 1 / 1;
+  }
+
+  .stats-strip {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .card,
+  .exp-card,
+  .skill-card,
+  .contact-card,
+  .print-role-card {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .about-grid {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 14px;
+  }
+
+  .experience-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .exp-cover,
+  .exp-cover-cert {
+    height: 128px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .roles-block {
+    margin-top: 20px;
+  }
+
+  .print-roles-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .print-role-card {
+    padding: 12px 14px;
+    border: 1px solid rgba(20, 28, 45, 0.14);
+    border-radius: 10px;
+    background: #f8fafc;
+  }
+
+  .print-role-card h4 {
+    margin: 0 0 3px;
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    color: #161f2f;
+  }
+
+  .print-role-card p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #4b5563;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+}

@@ -551,6 +551,19 @@
       });
     }
 
+    const printRoles = $("#printRolesList");
+    if (printRoles) {
+      printRoles.innerHTML = DATA.preferredRoles
+        .map(
+          (r) => `
+        <div class="print-role-card">
+          <h4>${esc(r.title)}</h4>
+          <p>${esc(r.shortDesc)}</p>
+        </div>`
+        )
+        .join("");
+    }
+
     $$("[data-role-id]", list).forEach((btn) => {
       btn.addEventListener("click", () => {
         activeRoleId = btn.dataset.roleId;
@@ -854,6 +867,36 @@
     }
   }
 
+  // ── Download as PDF (Crisp Vector Print Layout) ─────────────────────────
+  function initDownloadPdf() {
+    const triggerPrint = () => {
+      const prevFilter = activeExpFilter;
+      const prevTitle = document.title;
+
+      // Ensure every experience and animated element is visible in the PDF
+      if (activeExpFilter !== "all") {
+        activeExpFilter = "all";
+        renderExperiences();
+      }
+      $$(".reveal").forEach((el) => el.classList.add("in-view"));
+      document.title = `${DATA.profile.fullName} - Event Volunteer Portfolio`;
+
+      const restore = () => {
+        document.title = prevTitle;
+        if (prevFilter !== "all") {
+          activeExpFilter = prevFilter;
+          renderExperiences();
+        }
+        window.removeEventListener("afterprint", restore);
+      };
+      window.addEventListener("afterprint", restore);
+      setTimeout(() => window.print(), 120);
+    };
+
+    $("#heroDownloadPdf")?.addEventListener("click", triggerPrint);
+    $("#headerDownloadPdf")?.addEventListener("click", triggerPrint);
+  }
+
   // ── Init ────────────────────────────────────────────────────────────────
   initTheme();
   renderHero();
@@ -863,6 +906,7 @@
   renderRoles();
   renderContact();
   initModals();
+  initDownloadPdf();
 
   bindFilterBar("#experienceFilters", (filter) => {
     activeExpFilter = filter;
