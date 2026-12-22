@@ -928,13 +928,32 @@
             </div>`
           : ""
       }
-      <div class="print-photos-block" id="printPhotosBlock" hidden>
-        <div class="print-certs-head">
-          <span class="section-num">EVENT PHOTOS</span>
-          <h2 class="section-title">Captured Moments</h2>
-        </div>
-        <div class="print-certs-grid" id="printPhotosGrid"></div>
-      </div>
+      ${
+        eventPhotos.length
+          ? `<div class="print-photos-block" id="printPhotosBlock">
+              <div class="print-certs-head">
+                <span class="section-num">EVENT PHOTOS</span>
+                <h2 class="section-title">Katha &amp; Kaudi &amp; Event Highlights</h2>
+              </div>
+              <div class="print-certs-grid" id="printPhotosGrid">
+                ${eventPhotos
+                  .map(
+                    (ph, i) => `
+                  <figure class="print-cert-item" id="printPhotoItem-${i}">
+                    <div class="print-cert-frame">
+                      <img src="${esc(ph.src)}" alt="${esc(ph.title)}" loading="eager" decoding="sync" />
+                    </div>
+                    <figcaption>
+                      <strong>${esc(ph.title)}</strong>
+                      <span>${esc(ph.subtitle)}</span>
+                    </figcaption>
+                  </figure>`
+                  )
+                  .join("")}
+              </div>
+            </div>`
+          : ""
+      }
     `;
 
     certs.forEach((c, i) => {
@@ -952,34 +971,44 @@
       );
     });
 
-    // Only append event photos that actually exist so no blank boxes appear in PDF
+    // Remove any event photo card whose image file doesn't exist so zero blank boxes print
     const photosBlock = $("#printPhotosBlock");
-    const photosGrid = $("#printPhotosGrid");
-    eventPhotos.forEach((ph) => {
-      loadImageWithFallback(
-        ph.src,
-        ph.title,
-        (img) => {
-          const fig = document.createElement("figure");
-          fig.className = "print-cert-item";
-          const frame = document.createElement("div");
-          frame.className = "print-cert-frame";
-          frame.appendChild(img);
-          const cap = document.createElement("figcaption");
-          cap.innerHTML = `<strong>${esc(ph.title)}</strong><span>${esc(ph.subtitle)}</span>`;
-          fig.appendChild(frame);
-          fig.appendChild(cap);
-          photosGrid?.appendChild(fig);
-          if (photosBlock) photosBlock.hidden = false;
-        },
-        () => {}
-      );
-    });
+    if (photosBlock) {
+      const figs = $$(".print-cert-item", photosBlock);
+      const syncBlockVisibility = () => {
+        const remaining = $$(".print-cert-item", photosBlock).length;
+        photosBlock.hidden = remaining === 0;
+      };
+      figs.forEach((fig) => {
+        const img = fig.querySelector("img");
+        if (!img) return;
+        img.addEventListener("error", () => {
+          fig.remove();
+          syncBlockVisibility();
+        });
+      });
+    }
   }
 
   // ── Download as PDF (Crisp Vector Print Layout) ─────────────────────────
   function initDownloadPdf() {
-    const triggerPrint = () => {
+    const waitForPrintImages = () => {
+      const imgs = $$("#printCertificatesSection img");
+      if (!imgs.length) return Promise.resolve();
+      const pending = imgs.map((img) => {
+        if (img.complete) return Promise.resolve();
+        return new Promise((resolve) => {
+          img.addEventListener("load", resolve, { once: true });
+          img.addEventListener("error", resolve, { once: true });
+        });
+      });
+      return Promise.race([
+        Promise.all(pending),
+        new Promise((resolve) => setTimeout(resolve, 2500))
+      ]);
+    };
+
+    const triggerPrint = async () => {
       const prevFilter = activeExpFilter;
       const prevTitle = document.title;
 
@@ -990,6 +1019,8 @@
       }
       $$(".reveal").forEach((el) => el.classList.add("in-view"));
       document.title = `${DATA.profile.fullName} - Event Volunteer Portfolio`;
+
+      await waitForPrintImages();
 
       const restore = () => {
         document.title = prevTitle;
