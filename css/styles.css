@@ -2117,7 +2117,8 @@ code {
 }
 
 /* ── Print / Download as PDF Layout ──────────────────────────────────────── */
-.print-roles-list {
+.print-roles-list,
+.print-certificates-section {
   display: none;
 }
 
@@ -2237,13 +2238,117 @@ code {
   }
 
   .experience-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
+  .exp-card {
+    border: 1px solid rgba(20, 28, 45, 0.16);
+  }
+
+  /* Big, full, uncropped event & certificate images inside PDF tiles */
   .exp-cover,
   .exp-cover-cert {
-    height: 128px;
+    height: auto;
+    min-height: 220px;
+    aspect-ratio: 16 / 9;
+    background: #f3f4f6 !important;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .exp-cover::after {
+    display: none !important;
+  }
+
+  .exp-cover img,
+  .exp-cover-cert img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    object-position: center;
+    transform: none !important;
+    background: #f8fafc;
+  }
+
+  .exp-cover-content {
+    display: none !important;
+  }
+
+  .exp-cover-cert-fallback {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Dedicated full-size Certificates section visible ONLY in PDF */
+  .print-certificates-section {
+    display: block !important;
+    margin-top: 26px;
+    padding-top: 10px;
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-certs-head {
+    margin-bottom: 16px;
+  }
+
+  .print-certs-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .print-cert-item {
+    margin: 0;
+    padding: 12px;
+    border: 1px solid rgba(20, 28, 45, 0.16);
+    border-radius: 12px;
+    background: #ffffff;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-cert-frame {
+    width: 100%;
+    min-height: 210px;
+    display: grid;
+    place-items: center;
+    background: #f8fafc;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .print-cert-frame img {
+    width: 100%;
+    max-height: 410px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .print-cert-item figcaption {
+    margin-top: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .print-cert-item figcaption strong {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    color: #161f2f;
+  }
+
+  .print-cert-item figcaption span {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: #c8760d;
   }
 
   .skills-grid {

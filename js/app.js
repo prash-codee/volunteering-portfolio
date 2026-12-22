@@ -867,6 +867,58 @@
     }
   }
 
+  // ── Print-Only Full-Size Certificates Renderer ──────────────────────────
+  function renderPrintCertificates() {
+    const container = $("#printCertificatesSection");
+    if (!container) return;
+    const certs = DATA.experiences
+      .filter((e) => Boolean(e.certificate))
+      .map((e) => ({ ...e.certificate, eventTitle: e.title }));
+
+    if (!certs.length) {
+      container.innerHTML = "";
+      return;
+    }
+
+    container.innerHTML = `
+      <div class="print-certs-head">
+        <span class="section-num">CERTIFICATES</span>
+        <h2 class="section-title">Certificates of Appreciation</h2>
+      </div>
+      <div class="print-certs-grid">
+        ${certs
+          .map(
+            (c, i) => `
+          <figure class="print-cert-item">
+            <div class="print-cert-frame" id="printCertFrame-${i}">
+              ${buildCertificateMarkup(c)}
+            </div>
+            <figcaption>
+              <strong>${esc(c.title)}</strong>
+              <span>${esc(c.issuer)} · ${esc(c.dateLabel)}</span>
+            </figcaption>
+          </figure>`
+          )
+          .join("")}
+      </div>
+    `;
+
+    certs.forEach((c, i) => {
+      loadImageWithFallback(
+        c.image,
+        c.title,
+        (img) => {
+          const frame = $(`#printCertFrame-${i}`);
+          if (frame) {
+            frame.innerHTML = "";
+            frame.appendChild(img);
+          }
+        },
+        () => {}
+      );
+    });
+  }
+
   // ── Download as PDF (Crisp Vector Print Layout) ─────────────────────────
   function initDownloadPdf() {
     const triggerPrint = () => {
@@ -902,6 +954,7 @@
   renderHero();
   renderAbout();
   renderExperiences();
+  renderPrintCertificates();
   renderSkills();
   renderRoles();
   renderContact();
