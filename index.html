@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prasad Kumar Panda — Event Volunteer Portfolio</title>
+  <meta
+    name="description"
+    content="Interactive portfolio of Prasad Kumar Panda — Event Volunteer, Tech Team Playback Specialist, Anime & Gaming Enthusiast from Bhubaneswar, Odisha."
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Background Atmosphere -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Prasad Kumar Panda Home">
+        <span class="brand-mark">PK</span>
+        <span class="brand-text">Prasad Panda</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#certificates" class="nav-link">Certificates</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#interests" class="nav-link">Interests</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#contact" class="nav-link">Connect</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggle"
+          aria-label="Switch to light mode"
+          title="Toggle Light / Dark theme"
+        >
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#experience" class="mobile-nav-link">Experience</a>
+        <a href="#certificates" class="mobile-nav-link">Certificates</a>
+        <a href="#skills" class="mobile-nav-link">Skills &amp; Roles</a>
+        <a href="#interests" class="mobile-nav-link">Anime &amp; Gaming</a>
+        <a href="#gallery" class="mobile-nav-link">Gallery</a>
+        <a href="#contact" class="mobile-nav-link">Connect With Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ── HERO ──────────────────────────────────────────────────────────── -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badges">
+            <span class="eyebrow" id="heroLabel">PERSONAL PORTFOLIO</span>
+            <span class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="heroStatus">Open to Volunteering</span>
+            </span>
+          </div>
+
+          <h1 class="hero-title">
+            <span id="heroFirstName">Prasad Kumar</span>
+            <span class="hero-title-accent" id="heroLastName">Panda</span>
+          </h1>
+
+          <div class="hero-rotating-wrap" aria-live="polite">
+            <span class="rotating-prefix">❯</span>
+            <span class="rotating-text" id="rotatingRole">Event Volunteer</span>
+            <span class="rotating-cursor" aria-hidden="true">|</span>
+          </div>
+
+          <p class="hero-tagline" id="heroTagline">Bringing People, Ideas &amp; Events Together</p>
+          <p class="hero-focus" id="heroFocus">
+            Volunteer support • Event operations • Computer-based event playback
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#experience" class="btn btn-primary">
+              <span>Explore Experience</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#certificates" class="btn btn-secondary">View Certificates</a>
+            <a href="#contact" class="btn btn-ghost">Connect</a>
+          </div>
+
+          <div class="hero-quick-contact" id="heroQuickContact">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="avatar-card">
+            <div class="avatar-frame" id="heroAvatarFrame">
+              <!-- Populated by JS with pics/profile/avatar.jpg or PK fallback -->
+            </div>
+            <div class="avatar-meta">
+              <div class="avatar-meta-row">
+                <span class="meta-label">Base</span>
+                <span class="meta-value" id="heroMetaLocation">Bhubaneswar, Odisha</span>
+              </div>
+              <div class="avatar-meta-row">
+                <span class="meta-label">Instagram</span>
+                <a class="meta-value meta-link" id="heroMetaInstagram" href="https://instagram.com/pixel_lite_" target="_blank" rel="noopener noreferrer">@pixel_lite_</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-strip" id="statsStrip">
+            <!-- Animated stat counters populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ABOUT ME ──────────────────────────────────────────────────────── -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-num">PROFILE</span>
+          <h2 class="section-title">About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-prose card reveal" id="aboutProse">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="about-side">
+            <div class="card reveal">
+              <h3 class="card-kicker">Quick Snapshot</h3>
+              <div class="quick-facts" id="quickFacts">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="card card-accent reveal">
+              <h3 class="card-kicker">Open to Volunteering Opportunities</h3>
+              <div class="chip-grid" id="opportunitiesChips">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 01 | EXPERIENCE ───────────────────────────────────────────────── -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <span class="section-num">01</span>
+            <h2 class="section-title">Volunteering &amp; Internship Experience</h2>
+            <p class="section-subtitle">Click any card to inspect responsibilities, details and linked certificates.</p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter experience" id="experienceFilters">
+            <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-pill" data-filter="volunteering" role="tab" aria-selected="false">Volunteering</button>
+            <button type="button" class="filter-pill" data-filter="tech" role="tab" aria-selected="false">Tech Team</button>
+            <button type="button" class="filter-pill" data-filter="internship" role="tab" aria-selected="false">Internship</button>
+          </div>
+        </div>
+
+        <div class="experience-grid" id="experienceGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CERTIFICATES ──────────────────────────────────────────────────── -->
+    <section class="section" id="certificates">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-num">HONORS</span>
+          <h2 class="section-title">Certificates of Appreciation</h2>
+          <p class="section-subtitle">
+            Interactive previews of earned certificates. Drop scanned copies into <code>pics/certificates/</code> anytime and they'll display here automatically.
+          </p>
+        </div>
+
+        <div class="certificates-grid" id="certificatesGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 02 | SKILLS & STRENGTHS ───────────────────────────────────────── -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-num">02</span>
+          <h2 class="section-title">Skills &amp; Strengths</h2>
+          <p class="section-subtitle">What I bring to every event team behind the scenes.</p>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- 04 | Preferred Volunteering Roles -->
+        <div class="roles-block" id="roles">
+          <div class="section-head reveal">
+            <span class="section-num">04</span>
+            <h2 class="section-title">Preferred Volunteering Roles</h2>
+            <p class="section-subtitle" id="preferredRolesNote"></p>
+          </div>
+
+          <div class="roles-interactive reveal">
+            <div class="roles-list" id="rolesList" role="tablist" aria-label="Preferred roles">
+              <!-- Populated by JS -->
+            </div>
+            <div class="roles-detail card" id="rolesDetail" role="tabpanel">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 03 | ANIME & GAMING INTERESTS ─────────────────────────────────── -->
+    <section class="section" id="interests">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <span class="section-num">03</span>
+            <h2 class="section-title">Anime &amp; Gaming Interests</h2>
+            <p class="section-subtitle" id="interestsIntro"></p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter interests" id="interestsFilters">
+            <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-pill" data-filter="anime" role="tab" aria-selected="false">Anime</button>
+            <button type="button" class="filter-pill" data-filter="character" role="tab" aria-selected="false">Characters</button>
+            <button type="button" class="filter-pill" data-filter="gaming" role="tab" aria-selected="false">Gaming</button>
+          </div>
+        </div>
+
+        <div class="interests-grid" id="interestsGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ── GALLERY ───────────────────────────────────────────────────────── -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <span class="section-num">MEDIA</span>
+            <h2 class="section-title">Photo Gallery</h2>
+            <p class="section-subtitle">
+              All images live inside the <code>pics/</code> folder. Drop photos in and click any item to open the lightbox.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter gallery" id="galleryFilters">
+            <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-pill" data-filter="events" role="tab" aria-selected="false">Events</button>
+            <button type="button" class="filter-pill" data-filter="certificates" role="tab" aria-selected="false">Certificates</button>
+            <button type="button" class="filter-pill" data-filter="behind-the-scenes" role="tab" aria-selected="false">Behind the Scenes</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Populated by JS -->
+        </div>
+
+        <details class="pics-guide card reveal">
+          <summary>How to add your photos into this website</summary>
+          <div class="pics-guide-body">
+            <p>A dedicated <code>pics/</code> folder is already set up with subfolders so your assets stay organized:</p>
+            <ul>
+              <li><code>pics/profile/</code> — your profile picture (name it <code>avatar.jpg</code>)</li>
+              <li><code>pics/events/</code> — photos from AniMetro, Halloween, Diwali, and future events</li>
+              <li><code>pics/certificates/</code> — exported PNG/JPG images of your certificates</li>
+              <li><code>pics/gallery/</code> — extra snapshots, booth shots, anime/gaming pics, behind-the-scenes</li>
+            </ul>
+            <p>See <code>pics/README.md</code> for tips and <code>js/data.js</code> to add new captions or event cards anytime.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ── 05 & 06 | AVAILABILITY & CONNECT ──────────────────────────────── -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-num">05 &amp; 06</span>
+          <h2 class="section-title">Availability &amp; Connect With Me</h2>
+          <p class="section-subtitle" id="closingNote">Looking forward to being part of the team behind the next amazing event!</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-left">
+            <div class="card card-accent reveal">
+              <div class="availability-badge">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="availabilityStatus">Flexible &amp; Ready to Volunteer</span>
+              </div>
+              <p class="availability-text" id="availabilityText"></p>
+            </div>
+
+            <div class="contact-cards" id="contactCards">
+              <!-- Copyable Email, Phone, Instagram, Location cards populated by JS -->
+            </div>
+          </div>
+
+          <div class="card reveal invite-builder">
+            <h3 class="invite-title">Quick Event Invite Builder</h3>
+            <p class="invite-sub">Organising an event? Pick the details below to draft an email or copy a ready-to-send message for Instagram / WhatsApp.</p>
+
+            <form id="inviteForm" class="invite-form">
+              <div class="form-row">
+                <label class="field">
+                  <span>Event Name</span>
+                  <input type="text" id="inviteEvent" placeholder="e.g. Bhubaneswar Anime Fest" required />
+                </label>
+                <label class="field">
+                  <span>Event Type</span>
+                  <select id="inviteType">
+                    <option value="Anime Convention">Anime Convention</option>
+                    <option value="Gaming Event">Gaming Event</option>
+                    <option value="Community Gathering">Community Gathering</option>
+                    <option value="Live Experience">Live Experience</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label class="field">
+                  <span>Role Needed</span>
+                  <select id="inviteRole">
+                    <option value="Registration & Help Desk">Registration &amp; Help Desk</option>
+                    <option value="Crowd Management">Crowd Management</option>
+                    <option value="Stage & Event Management">Stage &amp; Event Management</option>
+                    <option value="Booth Management">Booth Management</option>
+                    <option value="Tech Team / Media Playback">Tech Team / Media Playback</option>
+                    <option value="General Volunteer Support">General Volunteer Support</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Date / Timeline</span>
+                  <input type="text" id="inviteDate" placeholder="e.g. Weekend in March" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Message (optional)</span>
+                <textarea id="inviteMessage" rows="3" placeholder="Tell me a little about the event or team..."></textarea>
+              </label>
+
+              <div class="invite-actions">
+                <button type="submit" class="btn btn-primary">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-10 6L2 7"></path>
+                  </svg>
+                  <span>Open Email Draft</span>
+                </button>
+                <button type="button" class="btn btn-secondary" id="copyInviteBtn">Copy Invite Message</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong id="footerName">Prasad Kumar Panda</strong> · Event Volunteer Portfolio
+      </p>
+      <p class="footer-note">
+        Easy to update in <code>js/data.js</code> · Photos stored in <code>pics/</code>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5M5 12l7-7 7 7"></path>
+    </svg>
+  </button>
+
+  <!-- Experience Detail Modal -->
+  <div class="modal-backdrop" id="experienceModal" hidden role="dialog" aria-modal="true" aria-labelledby="expModalTitle">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" data-close-modal="experienceModal" aria-label="Close modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+      <div id="experienceModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal (Certificates & Gallery) -->
+  <div class="modal-backdrop" id="lightboxModal" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="modal-panel modal-panel-wide">
+      <button type="button" class="modal-close" data-close-modal="lightboxModal" aria-label="Close lightbox">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6"></path>
+        </svg>
+      </button>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+      </button>
+      <div id="lightboxBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
