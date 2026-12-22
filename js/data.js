@@ -1,381 +1,382 @@
 /**
- * =========================================================================
- *  PRASAD KUMAR PANDA — PORTFOLIO DATA
- * =========================================================================
- *  This is the ONLY file you need to edit to update your website!
- *
- *  To add photos:
- *    1. Drop the image inside the right subfolder in `pics/`:
- *       - pics/profile/       -> avatar / portrait
- *       - pics/events/        -> event photos
- *       - pics/certificates/  -> certificate scans / PNGs
- *       - pics/gallery/       -> extra moments & behind-the-scenes
- *    2. Put the path (e.g. "pics/events/my-event.jpg") in the matching field.
- *    3. If a file isn't added yet, the website shows a clean styled fallback!
- *
- *  Look for the `COPY & PASTE TEMPLATE` comments below when adding new items.
- * =========================================================================
+ * PRASAD KUMAR PANDA — PORTFOLIO DATA
+ * Updated via authenticated portfolio editor
  */
 
 window.PORTFOLIO_DATA = {
-  // ── PROFILE & HERO ──────────────────────────────────────────────────────
-  profile: {
-    label: "PERSONAL PORTFOLIO",
-    firstName: "Prasad Kumar",
-    lastName: "Panda",
-    fullName: "Prasad Kumar Panda",
-    initials: "PK",
-    roleLine: "Event Volunteer | Anime & Gaming Enthusiast",
-    tagline: "Bringing People, Ideas & Events Together",
-    focusSummary: [
+  "profile": {
+    "label": "PERSONAL PORTFOLIO",
+    "firstName": "Prasad Kumar",
+    "lastName": "Panda",
+    "fullName": "Prasad Kumar Panda",
+    "initials": "PP",
+    "roleLine": "Event Volunteer | Anime & Gaming Enthusiast",
+    "tagline": "Bringing People, Ideas & Events Together",
+    "focusSummary": [
       "Volunteer support",
       "Event operations",
       "Computer-based event playback"
     ],
-    rotatingHighlights: [
+    "rotatingHighlights": [
       "Event Volunteer",
       "Tech Team Playback",
       "Anime & Gaming Enthusiast",
       "CS Diploma Final Year"
     ],
-    statusBadge: "Open to Volunteering",
-    location: "Bhubaneswar, Odisha, India",
-    phone: "6370590419",
-    email: "pandaprasad2007@gmail.com",
-    instagramHandle: "@pixel_lite_",
-    instagramUrl: "https://instagram.com/pixel_lite_",
-    // Drop your photo into pics/profile/avatar.jpg to display it automatically:
-    avatarImage: "pics/profile/avatar.jpg",
-    closingNote: "Looking forward to being part of the team behind the next amazing event!"
+    "statusBadge": "Open to Volunteering",
+    "location": "Bhubaneswar, Odisha, India",
+    "phone": "6370590419",
+    "email": "pandaprasad2007@gmail.com",
+    "instagramHandle": "@pixel_lite_",
+    "instagramUrl": "https://instagram.com/pixel_lite_",
+    "avatarImage": "pics/profile/PXL_20260927_095813233.PORTRAIT.jpg",
+    "closingNote": "Looking forward to being part of the team behind the next amazing event!"
   },
-
-  // ── ABOUT ME ────────────────────────────────────────────────────────────
-  about: {
-    paragraphs: [
+  "about": {
+    "paragraphs": [
       "Hello! I am Prasad Kumar Panda, a final-year Diploma student pursuing Computer Science. I genuinely enjoy volunteering, interacting with people and being actively involved in events.",
       "What excites me most is not just attending an event, but being part of the team working behind the scenes to make it happen. I enjoy supporting event operations, assisting visitors, coordinating with team members, helping with computer-based media playback and contributing wherever needed.",
       "For me, volunteering means taking responsibility, learning new things and contributing to a smooth, welcoming experience. I am especially excited to connect with creative communities around anime and gaming."
     ],
-    quickFacts: [
-      { label: "Education", value: "Final-year Diploma, Computer Science" },
-      { label: "Base", value: "Bhubaneswar, Odisha, India" },
-      { label: "Strength", value: "Live Event Ops & Media Playback" },
-      { label: "Community", value: "Anime, Gaming & Live Experiences" }
+    "quickFacts": [
+      {
+        "label": "Education",
+        "value": "Final-year Diploma, Computer Science"
+      },
+      {
+        "label": "Base",
+        "value": "Bhubaneswar, Odisha, India"
+      },
+      {
+        "label": "Strength",
+        "value": "Live Event Ops & Media Playback"
+      },
+      {
+        "label": "Community",
+        "value": "Anime, Gaming & Live Experiences"
+      }
     ]
   },
-
-  // ── OPEN TO OPPORTUNITIES ───────────────────────────────────────────────
-  opportunities: [
+  "opportunities": [
     "Anime conventions",
     "Gaming events",
     "Community gatherings",
     "Live experiences"
   ],
-
-  // ── 01 | VOLUNTEERING EXPERIENCE & INTERNSHIPS ──────────────────────────
-  // Categories available for filters: "volunteering", "tech", "internship"
-  // Each experience holds its own coverImage, photos[] list, and optional certificate{}.
-  experiences: [
+  "experiences": [
     {
-      id: "animetro-minna-bazaar",
-      title: "AniMetro – Minna Bazaar",
-      organization: "AniMetro",
-      role: "Event Volunteer | Tech Team",
-      dateLabel: "Event Experience",
-      location: "Bhubaneswar",
-      categories: ["volunteering", "tech"],
-      badge: "Certificate of Appreciation",
-      summary:
-        "Contributed to event activities and supported the team in bringing Minna Bazaar to life for the anime community. As part of the tech team, operated computers to play music, videos and slideshows during the event.",
-      highlights: [
+      "id": "animetro-minna-bazaar",
+      "title": "AniMetro – Minna Bazaar",
+      "organization": "AniMetro",
+      "role": "Event Volunteer | Tech Team",
+      "dateLabel": "Event Experience",
+      "location": "Bhubaneswar",
+      "categories": [
+        "volunteering",
+        "tech"
+      ],
+      "badge": "Certificate of Appreciation",
+      "summary": "Contributed to event activities and supported the team in bringing Minna Bazaar to life for the anime community. As part of the tech team, operated computers to play music, videos and slideshows during the event.",
+      "highlights": [
         "Operated computers for live music, video and slideshow playback during event segments.",
         "Supported overall event operations and helped create a welcoming anime community experience.",
         "Coordinated closely with the organising team and fellow volunteers behind the scenes.",
         "Awarded a Certificate of Appreciation recognising contribution to Minna Bazaar."
       ],
-      tags: ["Tech Team", "Media Playback", "Anime Event", "Event Operations"],
-      coverImage: "pics/events/animetro-minna-bazaar.jpg",
-      photos: [
-        { src: "pics/events/animetro-minna-bazaar.jpg", caption: "AniMetro – Minna Bazaar" }
+      "tags": [
+        "Tech Team",
+        "Media Playback",
+        "Anime Event",
+        "Event Operations"
       ],
-      certificate: {
-        title: "Certificate of Appreciation — AniMetro Minna Bazaar",
-        issuer: "AniMetro & Minna Bazaar",
-        recipient: "Prasad Kumar Panda",
-        dateLabel: "AniMetro • Minna Bazaar",
-        description:
-          "For being an invaluable nakama in bringing Minna Bazaar to life. Your passion and dedication helped create an unforgettable experience for the anime community.",
-        signature: "Arigatou Gozaimasu!",
-        style: "animetro",
-        image: "pics/certificates/animetro-certificate.jpeg"
+      "coverImage": "pics/events/animetro-minna-bazaar.jpg",
+      "photos": [
+        {
+          "src": "pics/events/animetro-minna-bazaar.jpg",
+          "caption": "AniMetro – Minna Bazaar"
+        }
+      ],
+      "certificate": {
+        "title": "Certificate of Appreciation — AniMetro Minna Bazaar",
+        "issuer": "AniMetro & Minna Bazaar",
+        "recipient": "Prasad Kumar Panda",
+        "dateLabel": "AniMetro • Minna Bazaar",
+        "description": "For being an invaluable nakama in bringing Minna Bazaar to life. Your passion and dedication helped create an unforgettable experience for the anime community.",
+        "signature": "Arigatou Gozaimasu!",
+        "style": "animetro",
+        "image": "pics/certificates/animetro-certificate.jpeg"
       },
-      placeholderTone: "amber",
-      placeholderLabel: "AniMetro • Tech Team"
+      "placeholderTone": "amber",
+      "placeholderLabel": "AniMetro • Tech Team"
     },
     {
-      id: "riseway-studio-internship",
-      title: "Riseway Studio Internship",
-      organization: "Riseway Studio",
-      role: "3-Month Intern | AniMetro Flagship IP",
-      dateLabel: "May – August 2026",
-      location: "Riseway Studio",
-      categories: ["internship"],
-      badge: "Certificate of Appreciation",
-      summary:
-        "Successfully completed a 3-month internship at Riseway Studio, contributing to AniMetro, the studio's flagship IP.",
-      highlights: [
+      "id": "riseway-studio-internship",
+      "title": "Riseway Studio Internship",
+      "organization": "Riseway Studio",
+      "role": "3-Month Intern | AniMetro Flagship IP",
+      "dateLabel": "May – August 2026",
+      "location": "Riseway Studio",
+      "categories": [
+        "internship"
+      ],
+      "badge": "Certificate of Appreciation",
+      "summary": "Successfully completed a 3-month internship at Riseway Studio, contributing to AniMetro, the studio's flagship IP.",
+      "highlights": [
         "Completed a 3-month internship program running from May to August 2026.",
         "Contributed directly to AniMetro, Riseway Studio's flagship IP.",
         "Collaborated within a creative studio team environment.",
         "Awarded a Certificate of Appreciation signed by Founder Farzaan Alli."
       ],
-      tags: ["Internship", "3 Months", "AniMetro IP", "Creative Studio"],
-      coverImage: "pics/events/riseway-studio.jpg",
-      photos: [
-        { src: "pics/events/riseway-studio.jpg", caption: "Riseway Studio Internship" }
+      "tags": [
+        "Internship",
+        "3 Months",
+        "AniMetro IP",
+        "Creative Studio"
       ],
-      certificate: {
-        title: "Certificate of Appreciation — Riseway Studio Internship",
-        issuer: "Riseway Studio",
-        recipient: "Prasad Kumar Panda",
-        dateLabel: "May – August 2026",
-        description:
-          "Has successfully completed a 3-month internship at Riseway Studio, contributing to AniMetro, our flagship IP from May–August 2026.",
-        signature: "Farzaan Alli, Founder",
-        style: "riseway",
-        image: "pics/certificates/riseway-internship.jpeg"
+      "coverImage": "pics/events/riseway-studio.jpg",
+      "photos": [
+        {
+          "src": "pics/events/riseway-studio.jpg",
+          "caption": "Riseway Studio Internship"
+        }
+      ],
+      "certificate": {
+        "title": "Certificate of Appreciation — Riseway Studio Internship",
+        "issuer": "Riseway Studio",
+        "recipient": "Prasad Kumar Panda",
+        "dateLabel": "May – August 2026",
+        "description": "Has successfully completed a 3-month internship at Riseway Studio, contributing to AniMetro, our flagship IP from May–August 2026.",
+        "signature": "Farzaan Alli, Founder",
+        "style": "riseway",
+        "image": "pics/certificates/riseway-internship.jpeg"
       },
-      placeholderTone: "slate",
-      placeholderLabel: "Riseway Studio • 2026"
+      "placeholderTone": "slate",
+      "placeholderLabel": "Riseway Studio • 2026"
     },
     {
-      id: "halloween-dlf-tower",
-      title: "Halloween Event – DLF Tower",
-      organization: "Katha & Kaudi",
-      role: "Event Volunteer",
-      dateLabel: "Event Experience",
-      location: "DLF Tower",
-      categories: ["volunteering"],
-      badge: "Live Event",
-      summary:
-        "Supported event arrangements, interacted with visitors and helped capture moments from the Halloween-themed event.",
-      highlights: [
+      "id": "halloween-dlf-tower",
+      "title": "Halloween Event – DLF Tower",
+      "organization": "Katha & Kaudi",
+      "role": "Event Volunteer",
+      "dateLabel": "Event Experience",
+      "location": "DLF Tower",
+      "categories": [
+        "volunteering"
+      ],
+      "badge": "Live Event",
+      "summary": "Supported event arrangements, interacted with visitors and helped capture moments from the Halloween-themed event.",
+      "highlights": [
         "Assisted with on-ground event setup and arrangements before and during the event.",
         "Interacted warmly with visitors and helped guide attendees.",
         "Captured candid photos and moments from the Halloween-themed celebration."
       ],
-      tags: ["Event Support", "Visitor Interaction", "Event Moments"],
-      coverImage: "pics/events/halloween-dlf-tower.png",
-      photos: [
-        { src: "pics/events/halloween-dlf-tower.png", caption: "Halloween Event – DLF Tower" }
+      "tags": [
+        "Event Support",
+        "Visitor Interaction",
+        "Event Moments"
       ],
-      certificate: null,
-      placeholderTone: "violet",
-      placeholderLabel: "Halloween • DLF Tower"
+      "coverImage": "pics/events/halloween-dlf-tower.png",
+      "photos": [
+        {
+          "src": "pics/events/halloween-dlf-tower.png",
+          "caption": "Halloween Event – DLF Tower"
+        }
+      ],
+      "certificate": null,
+      "placeholderTone": "violet",
+      "placeholderLabel": "Halloween • DLF Tower"
     },
     {
-      id: "diwali-loka-cafe",
-      title: "Diwali Party – Loka Cafe",
-      organization: "Katha & Kaudi",
-      role: "Event Volunteer",
-      dateLabel: "Event Experience",
-      location: "Loka Cafe",
-      categories: ["volunteering"],
-      badge: "Live Event",
-      summary:
-        "Assisted with event-related activities and captured moments, gaining further experience in a live event environment.",
-      highlights: [
+      "id": "diwali-loka-cafe",
+      "title": "Diwali Party – Loka Cafe",
+      "organization": "Katha & Kaudi",
+      "role": "Event Volunteer",
+      "dateLabel": "Event Experience",
+      "location": "Loka Cafe",
+      "categories": [
+        "volunteering"
+      ],
+      "badge": "Live Event",
+      "summary": "Assisted with event-related activities and captured moments, gaining further experience in a live event environment.",
+      "highlights": [
         "Supported live event-related activities alongside the Katha & Kaudi team.",
         "Helped capture memorable moments throughout the celebration.",
         "Built hands-on familiarity with energetic live event environments."
       ],
-      tags: ["Live Event", "Community", "Event Moments"],
-      coverImage: "pics/events/diwali-loka-cafe.png",
-      photos: [
-        { src: "pics/events/diwali-loka-cafe.png", caption: "Diwali Party – Loka Cafe" }
+      "tags": [
+        "Live Event",
+        "Community",
+        "Event Moments"
       ],
-      certificate: null,
-      placeholderTone: "warm",
-      placeholderLabel: "Diwali • Loka Cafe"
+      "coverImage": "pics/events/diwali-loka-cafe.png",
+      "photos": [
+        {
+          "src": "pics/events/diwali-loka-cafe.png",
+          "caption": "Diwali Party – Loka Cafe"
+        }
+      ],
+      "certificate": null,
+      "placeholderTone": "warm",
+      "placeholderLabel": "Diwali • Loka Cafe"
     },
     {
-      id: "pre-christmas-party",
-      title: "Pre-Christmas Party – Loka Cafe",
-      organization: "Katha & Kaudi",
-      role: "Event Organiser & Media Volunteer",
-      dateLabel: "Event Experience",
-      location: "Loka Cafe",
-      categories: ["volunteering"],
-      badge: "Live Event",
-      summary:
-        "Helped organise and run the Katha & Kaudi Pre-Christmas Party at Loka Cafe while shooting event photos and videos to capture the celebration.",
-      highlights: [
+      "id": "pre-christmas-party",
+      "title": "Pre-Christmas Party – Loka Cafe",
+      "organization": "Katha & Kaudi",
+      "role": "Event Organiser & Media Volunteer",
+      "dateLabel": "Event Experience",
+      "location": "Loka Cafe",
+      "categories": [
+        "volunteering"
+      ],
+      "badge": "Live Event",
+      "summary": "Helped organise and run the Katha & Kaudi Pre-Christmas Party at Loka Cafe while shooting event photos and videos to capture the celebration.",
+      "highlights": [
         "Assisted with organising, setup and on-ground support throughout the event.",
         "Shot photos and videos capturing highlights, activities and crowd moments.",
         "Collaborated closely with the Katha & Kaudi team to keep the party running smoothly."
       ],
-      tags: ["Organising", "Photos & Videos", "Event Support", "Katha & Kaudi"],
-      coverImage: "pics/events/pre-christmas-party.jpg",
-      photos: [
-        { src: "pics/events/pre-christmas-party.jpg", caption: "Pre-Christmas Party – Loka Cafe" }
+      "tags": [
+        "Organising",
+        "Photos & Videos",
+        "Event Support",
+        "Katha & Kaudi"
       ],
-      certificate: null,
-      placeholderTone: "emerald",
-      placeholderLabel: "Pre-Christmas • Loka Cafe"
+      "coverImage": "pics/events/pre-christmas-party.jpg",
+      "photos": [
+        {
+          "src": "pics/events/pre-christmas-party.jpg",
+          "caption": "Pre-Christmas Party – Loka Cafe"
+        }
+      ],
+      "certificate": null,
+      "placeholderTone": "emerald",
+      "placeholderLabel": "Pre-Christmas • Loka Cafe"
     },
     {
-      id: "mela-anime-japan-caravan",
-      title: "Mela! Mela! Anime Japan Caravan",
-      organization: "Riseway Studio • AniMetro",
-      role: "AniMetro Volunteer | Community Supporter",
-      dateLabel: "Certificate Awarded",
-      location: "Community Event",
-      categories: ["volunteering"],
-      badge: "Certificate of Appreciation",
-      summary:
-        "Volunteered with AniMetro and served as a Community Supporter for Mela! Mela! Anime Japan Caravan, recognised by Riseway Studio.",
-      highlights: [
+      "id": "mela-anime-japan-caravan",
+      "title": "Mela! Mela! Anime Japan Caravan",
+      "organization": "Riseway Studio • AniMetro",
+      "role": "AniMetro Volunteer | Community Supporter",
+      "dateLabel": "Certificate Awarded",
+      "location": "Community Event",
+      "categories": [
+        "volunteering"
+      ],
+      "badge": "Certificate of Appreciation",
+      "summary": "Volunteered with AniMetro and served as a Community Supporter for Mela! Mela! Anime Japan Caravan, recognised by Riseway Studio.",
+      "highlights": [
         "Volunteered as part of the AniMetro team for the event.",
         "Served as a Community Supporter for Mela! Mela! Anime Japan Caravan.",
         "Awarded a Certificate of Appreciation from Riseway Studio."
       ],
-      tags: ["AniMetro", "Community Supporter", "Anime Event"],
-      coverImage: "pics/events/mela-anime-japan-caravan.jpg",
-      photos: [
-        { src: "pics/events/mela-anime-japan-caravan.jpg", caption: "Mela! Mela! Anime Japan Caravan" }
+      "tags": [
+        "AniMetro",
+        "Community Supporter",
+        "Anime Event"
       ],
-      certificate: {
-        title: "Certificate of Appreciation — Mela! Mela! Anime Japan Caravan",
-        issuer: "Riseway Studio",
-        recipient: "Prasad Kumar Panda",
-        dateLabel: "AniMetro • Community Supporter",
-        description:
-          "For volunteering in AniMetro and serving as a Community Supporter for Mela! Mela! Anime Japan Caravan.",
-        signature: "Riseway Studio",
-        style: "riseway",
-        image: "pics/certificates/mela-anime-japan-caravan.jpg"
+      "coverImage": "pics/events/mela-anime-japan-caravan.jpg",
+      "photos": [
+        {
+          "src": "pics/events/mela-anime-japan-caravan.jpg",
+          "caption": "Mela! Mela! Anime Japan Caravan"
+        }
+      ],
+      "certificate": {
+        "title": "Certificate of Appreciation — Mela! Mela! Anime Japan Caravan",
+        "issuer": "Riseway Studio",
+        "recipient": "Prasad Kumar Panda",
+        "dateLabel": "AniMetro • Community Supporter",
+        "description": "For volunteering in AniMetro and serving as a Community Supporter for Mela! Mela! Anime Japan Caravan.",
+        "signature": "Riseway Studio",
+        "style": "riseway",
+        "image": "pics/certificates/mela-anime-japan-caravan.jpg"
       },
-      placeholderTone: "amber",
-      placeholderLabel: "Mela! Mela! Caravan"
-    }
-
-    /*
-     * ── COPY & PASTE TEMPLATE: ADD NEW EXPERIENCE ──
-     * {
-     *   id: "your-event-slug",
-     *   title: "Event Name",
-     *   organization: "Organiser / Studio Name",
-     *   role: "Your Role",
-     *   dateLabel: "Month Year",
-     *   location: "Venue / City",
-     *   categories: ["volunteering"], // options: "volunteering", "tech", "internship"
-     *   badge: "Live Event",
-     *   summary: "Short 1-2 sentence overview.",
-     *   highlights: [
-     *     "First responsibility or highlight.",
-     *     "Second responsibility or highlight."
-     *   ],
-     *   tags: ["Tag 1", "Tag 2"],
-     *   coverImage: "pics/events/your-event.jpg",
-     *   photos: [
-     *     { src: "pics/events/your-event.jpg", caption: "Main shot" },
-     *     { src: "pics/events/your-event-2.jpg", caption: "Another moment" }
-     *   ],
-     *   certificate: null, // or { title, issuer, recipient, dateLabel, description, signature, style, image }
-     *   placeholderTone: "amber", // amber | slate | violet | warm | emerald
-     *   placeholderLabel: "Short Label"
-     * }
-     */
-  ],
-
-  // ── 02 | SKILLS & STRENGTHS ─────────────────────────────────────────────
-  skills: [
-    {
-      title: "Teamwork",
-      description: "Collaborating with organisers and fellow volunteers.",
-      icon: "users"
-    },
-    {
-      title: "Visitor Support",
-      description: "Helping attendees with directions and general queries.",
-      icon: "compass"
-    },
-    {
-      title: "Computer-Based Event Support",
-      description: "Playing music, videos and slideshows during event activities.",
-      icon: "monitor"
-    },
-    {
-      title: "Adaptability",
-      description: "Staying flexible, creative and ready to learn.",
-      icon: "sparkles"
-    },
-    {
-      title: "Problem-Solving",
-      description: "Responding calmly and helping find practical solutions.",
-      icon: "shield"
-    },
-    {
-      title: "Responsibility",
-      description: "Taking initiative and completing assigned tasks.",
-      icon: "check"
+      "placeholderTone": "amber",
+      "placeholderLabel": "Mela! Mela! Caravan"
     }
   ],
-
-  // ── 03 | PREFERRED VOLUNTEERING ROLES ───────────────────────────────────
-  preferredRolesNote:
-    "I am flexible and happy to contribute wherever the organising team needs assistance.",
-  preferredRoles: [
+  "skills": [
     {
-      id: "registration",
-      title: "Registration & Help Desk",
-      shortDesc: "Assisting attendees with registrations, tickets and general queries.",
-      details: [
+      "title": "Teamwork",
+      "description": "Collaborating with organisers and fellow volunteers.",
+      "icon": "users"
+    },
+    {
+      "title": "Visitor Support",
+      "description": "Helping attendees with directions and general queries.",
+      "icon": "compass"
+    },
+    {
+      "title": "Computer-Based Event Support",
+      "description": "Playing music, videos and slideshows during event activities.",
+      "icon": "monitor"
+    },
+    {
+      "title": "Adaptability",
+      "description": "Staying flexible, creative and ready to learn.",
+      "icon": "sparkles"
+    },
+    {
+      "title": "Problem-Solving",
+      "description": "Responding calmly and helping find practical solutions.",
+      "icon": "shield"
+    },
+    {
+      "title": "Responsibility",
+      "description": "Taking initiative and completing assigned tasks.",
+      "icon": "check"
+    }
+  ],
+  "preferredRolesNote": "I am flexible and happy to contribute wherever the organising team needs assistance.",
+  "preferredRoles": [
+    {
+      "id": "registration",
+      "title": "Registration & Help Desk",
+      "shortDesc": "Assisting attendees with registrations, tickets and general queries.",
+      "details": [
         "Greeting attendees and keeping check-in queues friendly and clear",
         "Helping with tickets, passes and event schedule questions",
         "Directing visitors quickly to the right halls, stages or booths"
       ],
-      fitLabel: "People-first & organized"
+      "fitLabel": "People-first & organized"
     },
     {
-      id: "crowd",
-      title: "Crowd Management",
-      shortDesc: "Guiding visitors and helping maintain smooth crowd movement.",
-      details: [
+      "id": "crowd",
+      "title": "Crowd Management",
+      "shortDesc": "Guiding visitors and helping maintain smooth crowd movement.",
+      "details": [
         "Guiding foot traffic smoothly during peak event moments",
         "Remaining calm, approachable and helpful in busy spaces",
         "Coordinating with fellow volunteers to keep zones safe and orderly"
       ],
-      fitLabel: "Calm under pressure"
+      "fitLabel": "Calm under pressure"
     },
     {
-      id: "stage",
-      title: "Stage & Event Management",
-      shortDesc: "Supporting stage activities, performances and event coordination.",
-      details: [
+      "id": "stage",
+      "title": "Stage & Event Management",
+      "shortDesc": "Supporting stage activities, performances and event coordination.",
+      "details": [
         "Computer-based playback of music, videos and slideshows on cue",
         "Supporting stage transitions, performers and event schedules",
         "Communicating cleanly with hosts and the core organising team"
       ],
-      fitLabel: "Hands-on tech & ops experience"
+      "fitLabel": "Hands-on tech & ops experience"
     },
     {
-      id: "booth",
-      title: "Booth Management",
-      shortDesc: "Supporting stalls, exhibitors and activity booths.",
-      details: [
+      "id": "booth",
+      "title": "Booth Management",
+      "shortDesc": "Supporting stalls, exhibitors and activity booths.",
+      "details": [
         "Helping exhibitors and community stalls stay organised and stocked",
         "Assisting attendees trying out games, activities or merchandise booths",
         "Keeping booth energy welcoming and capturing fun event moments"
       ],
-      fitLabel: "Community-minded & proactive"
+      "fitLabel": "Community-minded & proactive"
     }
   ],
-
-  // ── 05 | AVAILABILITY ───────────────────────────────────────────────────
-  availability: {
-    status: "Flexible & Ready to Volunteer",
-    description:
-      "I am flexible with my availability and willing to volunteer as required, depending on the event schedule and prior coordination. I am enthusiastic about taking on responsibilities, working with new people and contributing to successful events."
+  "availability": {
+    "status": "Flexible & Ready to Volunteer",
+    "description": "I am flexible with my availability and willing to volunteer as required, depending on the event schedule and prior coordination. I am enthusiastic about taking on responsibilities, working with new people and contributing to successful events."
   }
 };
