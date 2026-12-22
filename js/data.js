@@ -9,7 +9,7 @@ window.PORTFOLIO_DATA = {
     "firstName": "Prasad Kumar",
     "lastName": "Panda",
     "fullName": "Prasad Kumar Panda",
-    "initials": "PP",
+    "initials": "PK",
     "roleLine": "Event Volunteer | Anime & Gaming Enthusiast",
     "tagline": "Bringing People, Ideas & Events Together",
     "focusSummary": [
