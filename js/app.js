@@ -261,7 +261,12 @@
       .map(
         (exp) => `
       <button type="button" class="card exp-card" data-exp-id="${esc(exp.id)}">
-        <div class="exp-cover" data-tone="${esc(exp.placeholderTone || "amber")}" data-cover-src="${esc(exp.coverImage || "")}">
+        <div class="exp-cover ${exp.certificate ? "exp-cover-cert" : ""}" data-tone="${esc(exp.placeholderTone || "amber")}" data-cover-src="${esc(exp.certificate ? exp.certificate.image || "" : exp.coverImage || "")}">
+          ${
+            exp.certificate
+              ? `<div class="exp-cover-cert-fallback">${buildCertificateMarkup(exp.certificate)}</div>`
+              : ""
+          }
           <div class="exp-cover-content">
             <span class="exp-badge">
               ${exp.certificate ? ICONS.award : ""}
@@ -282,7 +287,7 @@
             ${exp.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
           </div>
           <div class="exp-footer">
-            <span>View details</span>
+            <span>${exp.certificate ? "View certificate & details" : "View photos & details"}</span>
             <span aria-hidden="true">→</span>
           </div>
         </div>
@@ -290,13 +295,16 @@
       )
       .join("");
 
-    // Hydrate cover photos if present
+    // Hydrate cover banners (certificate sneak peek for cert cards, cover photo for event cards)
     $$(".exp-cover", grid).forEach((cover) => {
       const src = cover.dataset.coverSrc;
       loadImageWithFallback(
         src,
         "",
-        (img) => cover.prepend(img),
+        (img) => {
+          cover.querySelector(".exp-cover-cert-fallback")?.remove();
+          cover.prepend(img);
+        },
         () => {}
       );
     });
@@ -315,11 +323,36 @@
     const photos = Array.isArray(exp.photos) ? exp.photos : [];
 
     body.innerHTML = `
-      <div class="modal-cover exp-cover" data-tone="${esc(exp.placeholderTone || "amber")}" id="expModalCover" style="height:auto; align-items:center; justify-content:center;">
-        <div style="position:relative; z-index:1; text-align:center; padding:20px; color:#f3f5f8;">
-          <span class="exp-cover-label">${esc(exp.placeholderLabel || exp.organization)}</span>
-        </div>
-      </div>
+      ${
+        cert
+          ? `<div class="modal-top-media">
+              <div class="modal-media-head">
+                <span class="modal-section-label" style="margin:0;">Certificate of Appreciation</span>
+                <button type="button" class="btn btn-primary btn-sm" id="expModalCertFullBtn">
+                  <span>View Full Size</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+              <button type="button" class="modal-cert-card" id="expModalCertBtn" aria-label="View full size ${esc(cert.title)}">
+                <div class="cert-preview modal-cert-preview" id="expModalCertPreview">
+                  ${buildCertificateMarkup(cert)}
+                </div>
+              </button>
+            </div>`
+          : `<div class="modal-top-media">
+              <div class="modal-cover exp-cover" data-tone="${esc(exp.placeholderTone || "amber")}" id="expModalCover" style="height:auto; align-items:center; justify-content:center; margin-bottom:0;">
+                <div style="position:relative; z-index:1; text-align:center; padding:20px; color:#f3f5f8;">
+                  <span class="exp-cover-label">${esc(exp.placeholderLabel || exp.organization)}</span>
+                </div>
+              </div>
+              <div class="modal-media-actions" id="expModalCoverActions" hidden>
+                <button type="button" class="btn btn-primary btn-sm" id="expModalCoverFullBtn">
+                  <span>View Full Size</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>`
+      }
       <div class="exp-meta-line">
         <span>${esc(exp.organization)} · ${esc(exp.location)}</span>
         <span>${esc(exp.dateLabel)}</span>
@@ -341,33 +374,50 @@
             </div>`
           : ""
       }
-      ${
-        cert
-          ? `<div class="modal-section">
-              <h3 class="modal-section-label">Certificate of Appreciation</h3>
-              <button type="button" class="modal-cert-card" id="expModalCertBtn" aria-label="Expand ${esc(cert.title)}">
-                <div class="cert-preview" id="expModalCertPreview">
-                  ${buildCertificateMarkup(cert)}
-                </div>
-                <span class="modal-cert-hint">Click to view full size ↗</span>
-              </button>
-            </div>`
-          : ""
-      }
     `;
 
-    loadImageWithFallback(
-      exp.coverImage,
-      exp.title,
-      (img) => {
-        const cover = $("#expModalCover");
-        if (cover) {
-          cover.innerHTML = "";
-          cover.appendChild(img);
-        }
-      },
-      () => {}
-    );
+    // Wire certificate preview at top of modal (if this experience has one)
+    if (cert) {
+      loadImageWithFallback(
+        cert.image,
+        cert.title,
+        (img) => {
+          const preview = $("#expModalCertPreview");
+          if (preview) {
+            preview.innerHTML = "";
+            preview.appendChild(img);
+          }
+        },
+        () => {}
+      );
+
+      const openFullCert = () => openCustomLightbox([cert], 0, "certificate");
+      $("#expModalCertBtn")?.addEventListener("click", openFullCert);
+      $("#expModalCertFullBtn")?.addEventListener("click", openFullCert);
+    } else {
+      // No certificate: wire cover image & full-size button on top of modal
+      loadImageWithFallback(
+        exp.coverImage,
+        exp.title,
+        (img) => {
+          const cover = $("#expModalCover");
+          if (cover) {
+            cover.innerHTML = "";
+            cover.appendChild(img);
+            cover.style.cursor = "pointer";
+            cover.addEventListener("click", () => {
+              openCustomLightbox([{ title: exp.title, caption: exp.organization, src: exp.coverImage }], 0, "gallery");
+            });
+          }
+          const actions = $("#expModalCoverActions");
+          if (actions) actions.hidden = false;
+          $("#expModalCoverFullBtn")?.addEventListener("click", () => {
+            openCustomLightbox([{ title: exp.title, caption: exp.organization, src: exp.coverImage }], 0, "gallery");
+          });
+        },
+        () => {}
+      );
+    }
 
     // Populate any uploaded event photos inside the experience modal
     if (photos.length) {
@@ -399,26 +449,6 @@
           },
           () => {}
         );
-      });
-    }
-
-    // Populate & wire inline certificate preview inside the experience modal
-    if (cert) {
-      loadImageWithFallback(
-        cert.image,
-        cert.title,
-        (img) => {
-          const preview = $("#expModalCertPreview");
-          if (preview) {
-            preview.innerHTML = "";
-            preview.appendChild(img);
-          }
-        },
-        () => {}
-      );
-
-      $("#expModalCertBtn")?.addEventListener("click", () => {
-        openCustomLightbox([cert], 0, "certificate");
       });
     }
 
@@ -564,63 +594,13 @@
     });
   }
 
-  // ── Gallery & Lightbox ──────────────────────────────────────────────────
-  let activeGalleryFilter = "all";
-  let currentGalleryItems = [];
+  // ── Lightbox ────────────────────────────────────────────────────────────
   let lightboxState = { mode: "gallery", items: [], index: 0 };
-
-  function renderGallery() {
-    const grid = $("#galleryGrid");
-    currentGalleryItems = DATA.gallery.filter((item) =>
-      activeGalleryFilter === "all" ? true : item.category === activeGalleryFilter
-    );
-
-    grid.innerHTML = currentGalleryItems
-      .map(
-        (item, idx) => `
-      <button type="button" class="gallery-item" data-gal-index="${idx}" aria-label="Open ${esc(item.title)}">
-        <div class="gallery-placeholder" id="galSlot-${esc(item.id)}">
-          <div class="gallery-placeholder-icon">${ICONS.image}</div>
-          <span class="gallery-placeholder-title">${esc(item.title)}</span>
-          <span class="gallery-placeholder-path">Photo coming soon</span>
-        </div>
-        <div class="gallery-overlay">
-          <strong>${esc(item.title)}</strong>
-          <span>${esc(item.caption)}</span>
-        </div>
-      </button>`
-      )
-      .join("");
-
-    currentGalleryItems.forEach((item) => {
-      loadImageWithFallback(
-        item.src,
-        item.title,
-        (img) => {
-          const slot = $(`#galSlot-${item.id}`);
-          if (slot) {
-            slot.replaceWith(img);
-          }
-        },
-        () => {}
-      );
-    });
-
-    $$("[data-gal-index]", grid).forEach((btn) => {
-      btn.addEventListener("click", () => {
-        openGalleryLightbox(Number(btn.dataset.galIndex));
-      });
-    });
-  }
 
   function openCustomLightbox(items, index, mode = "gallery") {
     lightboxState = { mode, items, index };
     renderLightbox();
     openModal("lightboxModal");
-  }
-
-  function openGalleryLightbox(index) {
-    openCustomLightbox(currentGalleryItems, index, "gallery");
   }
 
   function renderLightbox() {
@@ -917,7 +897,6 @@
   renderSkills();
   renderRoles();
   renderInterests();
-  renderGallery();
   renderContact();
   initModals();
 
@@ -928,10 +907,6 @@
   bindFilterBar("#interestsFilters", (filter) => {
     activeInterestFilter = filter;
     renderInterests();
-  });
-  bindFilterBar("#galleryFilters", (filter) => {
-    activeGalleryFilter = filter;
-    renderGallery();
   });
 
   initNavigationAndScroll();

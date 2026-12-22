@@ -850,7 +850,7 @@ code {
 
 .exp-cover {
   position: relative;
-  height: 170px;
+  height: 210px;
   overflow: hidden;
   display: flex;
   align-items: flex-end;
@@ -1930,6 +1930,76 @@ code {
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--accent);
+}
+
+/* ── Certificate Sneak Peek inside Experience Card Top Banner ────────────── */
+.exp-cover-cert {
+  height: 210px;
+  background: #141720;
+}
+
+.exp-cover-cert img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.exp-cover-cert::after {
+  background: linear-gradient(to top, rgba(10, 12, 18, 0.88) 0%, rgba(10, 12, 18, 0.22) 48%, rgba(10, 12, 18, 0.04) 100%);
+}
+
+.exp-cover-cert-fallback {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.exp-cover-cert-fallback .cert-mock {
+  width: 100%;
+  height: 100%;
+  padding: 14px 18px;
+}
+
+.exp-cover-cert-fallback .cert-mock-desc {
+  display: none;
+}
+
+.exp-cover-cert-fallback .cert-mock-heading {
+  font-size: 0.9rem;
+}
+
+.exp-cover-cert-fallback .cert-mock-name {
+  font-size: 1.15rem;
+}
+
+/* ── Top Media Block inside Experience Modal ─────────────────────────────── */
+.modal-top-media {
+  margin-bottom: 20px;
+}
+
+.modal-media-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  padding-right: 40px;
+}
+
+.modal-media-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.modal-cert-preview {
+  aspect-ratio: 16 / 10.6;
+  background: #0d1016;
+}
+
+.modal-cert-preview img {
+  object-fit: contain;
 }
 
 /* ── Toasts ──────────────────────────────────────────────────────────────── */

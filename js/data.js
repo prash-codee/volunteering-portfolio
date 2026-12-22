@@ -165,9 +165,9 @@ window.PORTFOLIO_DATA = {
         "Captured candid photos and moments from the Halloween-themed celebration."
       ],
       tags: ["Event Support", "Visitor Interaction", "Event Moments"],
-      coverImage: "pics/events/halloween-dlf-tower.jpg",
+      coverImage: "pics/events/halloween-dlf-tower.png",
       photos: [
-        { src: "pics/events/halloween-dlf-tower.jpg", caption: "Halloween Event – DLF Tower" }
+        { src: "pics/events/halloween-dlf-tower.png", caption: "Halloween Event – DLF Tower" }
       ],
       certificate: null,
       placeholderTone: "violet",
@@ -190,9 +190,9 @@ window.PORTFOLIO_DATA = {
         "Built hands-on familiarity with energetic live event environments."
       ],
       tags: ["Live Event", "Community", "Event Moments"],
-      coverImage: "pics/events/diwali-loka-cafe.jpg",
+      coverImage: "pics/events/diwali-loka-cafe.png",
       photos: [
-        { src: "pics/events/diwali-loka-cafe.jpg", caption: "Diwali Party – Loka Cafe" }
+        { src: "pics/events/diwali-loka-cafe.png", caption: "Diwali Party – Loka Cafe" }
       ],
       certificate: null,
       placeholderTone: "warm",
@@ -458,70 +458,5 @@ window.PORTFOLIO_DATA = {
     status: "Flexible & Ready to Volunteer",
     description:
       "I am flexible with my availability and willing to volunteer as required, depending on the event schedule and prior coordination. I am enthusiastic about taking on responsibilities, working with new people and contributing to successful events."
-  },
-
-  // ── GALLERY (MAPPED TO pics/ SUBFOLDERS) ────────────────────────────────
-  // Categories: "events", "behind-the-scenes"
-  gallery: [
-    {
-      id: "gal-animetro",
-      title: "AniMetro – Minna Bazaar",
-      caption: "Tech team & computer playback desk for the anime community.",
-      category: "events",
-      src: "pics/events/animetro-minna-bazaar.jpg",
-      folderHint: "pics/events/animetro-minna-bazaar.jpg"
-    },
-    {
-      id: "gal-halloween",
-      title: "Halloween Event – DLF Tower",
-      caption: "Katha & Kaudi celebration — event support & visitor moments.",
-      category: "events",
-      src: "pics/events/halloween-dlf-tower.jpg",
-      folderHint: "pics/events/halloween-dlf-tower.jpg"
-    },
-    {
-      id: "gal-diwali",
-      title: "Diwali Party – Loka Cafe",
-      caption: "Live event support & captured moments with Katha & Kaudi.",
-      category: "events",
-      src: "pics/events/diwali-loka-cafe.jpg",
-      folderHint: "pics/events/diwali-loka-cafe.jpg"
-    },
-    {
-      id: "gal-pre-christmas",
-      title: "Pre-Christmas Party",
-      caption: "Katha & Kaudi — organising support, photos & videos.",
-      category: "events",
-      src: "pics/events/pre-christmas-party.jpg",
-      folderHint: "pics/events/pre-christmas-party.jpg"
-    },
-    {
-      id: "gal-mela-caravan",
-      title: "Mela! Mela! Anime Japan Caravan",
-      caption: "AniMetro volunteer & Community Supporter.",
-      category: "events",
-      src: "pics/events/mela-anime-japan-caravan.jpg",
-      folderHint: "pics/events/mela-anime-japan-caravan.jpg"
-    },
-    {
-      id: "gal-bts-1",
-      title: "Behind the Scenes",
-      caption: "Event setups, team moments and tech desk highlights.",
-      category: "behind-the-scenes",
-      src: "pics/gallery/behind-the-scenes-01.jpg",
-      folderHint: "pics/gallery/behind-the-scenes-01.jpg"
-    }
-
-    /*
-     * ── COPY & PASTE TEMPLATE: ADD NEW GALLERY PHOTO ──
-     * {
-     *   id: "gal-new-1",
-     *   title: "Photo Title",
-     *   caption: "Short caption about the moment.",
-     *   category: "events", // "events" | "behind-the-scenes"
-     *   src: "pics/events/my-photo.jpg",
-     *   folderHint: "pics/events/my-photo.jpg"
-     * }
-     */
-  ]
+  }
 };
