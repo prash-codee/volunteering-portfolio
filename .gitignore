@@ -1,0 +1,3 @@
+# Keep legacy local-only editor file off GitHub/Vercel (protected editor lives in private/editor.html behind Google Auth)
+add-experience.html
+

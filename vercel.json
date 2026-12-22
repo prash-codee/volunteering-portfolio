@@ -1,0 +1,11 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/private/:path*", "destination": "/api/editor" }
+  ],
+  "functions": {
+    "api/editor.js": {
+      "includeFiles": "private/editor.html"
+    }
+  }
+}

@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Editor</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .builder-wrap { padding: 36px 0 110px; }
+    .builder-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .auth-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding: 12px 18px;
+      border-color: rgba(56, 211, 159, 0.38);
+      background: rgba(56, 211, 159, 0.08);
+    }
+    .publish-log {
+      margin-bottom: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #0b0e14;
+      color: #dbe4f3;
+      border: 1px solid var(--border);
+      white-space: pre-wrap;
+    }
+    .publish-log[hidden],
+    .tab-panel[hidden],
+    .cert-fields[hidden],
+    .pending-badge[hidden] { display: none; }
+    .editor-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .editor-tab {
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+    .editor-tab:hover { border-color: var(--accent-border); color: var(--text); }
+    .editor-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+    .builder-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .builder-card { display: grid; gap: 16px; }
+    .avatar-upload-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-elevated);
+    }
+    .avatar-preview-box {
+      width: 96px;
+      height: 96px;
+      border-radius: 18px;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #ffba4d, #e59524);
+      color: #12151c;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .avatar-preview-box img { width: 100%; height: 100%; object-fit: cover; }
+    .check-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .check-pill input { accent-color: var(--accent); margin: 0; }
+    .drop-note { font-size: 0.8rem; color: var(--text-subtle); margin: 4px 0 0; }
+    .file-row {
+      display: grid;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-elevated);
+    }
+    .photo-chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .photo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+    .photo-chip button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+    .tile-list { display: grid; gap: 10px; }
+    .tile-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+    .tile-row-title { font-weight: 700; font-size: 0.94rem; }
+    .tile-row-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .tile-row-actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+    .repeater-item {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+    .repeater-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .export-bar {
+      position: sticky;
+      bottom: 16px;
+      z-index: 40;
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--surface-solid);
+      border: 1px solid var(--accent-border);
+      box-shadow: var(--shadow-lg);
+    }
+    .mini-btn {
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .mini-btn:hover { border-color: var(--accent-border); color: var(--accent); }
+    .mini-btn-danger:hover { border-color: rgba(239, 68, 68, 0.5); color: #f87171; }
+    .cert-fields { display: grid; gap: 12px; margin-top: 8px; }
+    .pending-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+    @media (max-width: 920px) {
+      .builder-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+
+  <main class="container builder-wrap">
+    <div class="builder-top">
+      <div>
+        <span class="section-num">VERIFIED OWNER SESSION</span>
+        <h1 class="section-title" style="font-size:clamp(1.7rem, 3vw, 2.3rem);">Portfolio Editor</h1>
+        <p class="section-subtitle">
+          Edit your profile pic, bio, experiences, certificates, skills, roles &amp; availability — changes publish directly to GitHub and Vercel.
+        </p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="/" class="btn btn-secondary">← View Live Site</a>
+        <button type="button" class="btn btn-ghost" id="signOutBtn">Sign Out</button>
+      </div>
+    </div>
+
+    <div class="card auth-strip">
+      <span style="font-size:0.88rem; color:#6ee7b7; font-weight:600;" id="signedInLabel">Connected to GitHub via verified Google session</span>
+      <button type="button" class="mini-btn" id="reloadBtn">Reload Latest from GitHub</button>
+    </div>
+
+    <div class="publish-log" id="publishLog" hidden></div>
+
+    <!-- Section Tabs -->
+    <div class="editor-tabs" role="tablist" aria-label="Editor sections">
+      <button type="button" class="editor-tab active" data-tab="profile">Profile &amp; Hero</button>
+      <button type="button" class="editor-tab" data-tab="about">About &amp; Opportunities</button>
+      <button type="button" class="editor-tab" data-tab="experiences">Experiences &amp; Certs</button>
+      <button type="button" class="editor-tab" data-tab="skills">Skills &amp; Roles</button>
+      <button type="button" class="editor-tab" data-tab="availability">Availability</button>
+    </div>
+
+    <!-- ── TAB 1: PROFILE & HERO ─────────────────────────────────────────── -->
+    <section class="tab-panel" id="tab-profile">
+      <div class="card builder-card">
+        <h2 class="card-kicker" style="margin:0;">Profile Picture &amp; Hero Details</h2>
+
+        <div class="avatar-upload-row">
+          <div class="avatar-preview-box" id="avatarPreviewBox">PK</div>
+          <div style="flex:1; min-width:220px; display:grid; gap:8px;">
+            <label class="field">
+              <span>Upload New Profile Picture (saved to <code>pics/profile/</code>)</span>
+              <input type="file" id="pAvatarInput" accept="image/*" />
+            </label>
+            <p class="drop-note" id="pAvatarPath">Current path: pics/profile/avatar.jpg</p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="field"><span>First / Main Name</span><input type="text" id="pFirstName" /></label>
+          <label class="field"><span>Last Name (highlighted)</span><input type="text" id="pLastName" /></label>
+        </div>
+
+        <div class="form-row">
+          <label class="field"><span>Initials (fallback badge)</span><input type="text" id="pInitials" maxlength="4" /></label>
+          <label class="field"><span>Top Label</span><input type="text" id="pLabel" /></label>
+        </div>
+
+        <div class="form-row">
+          <label class="field"><span>Availability Status Pill</span><input type="text" id="pStatusBadge" /></label>
+          <label class="field"><span>Main Tagline</span><input type="text" id="pTagline" /></label>
+        </div>
+
+        <label class="field">
+          <span>Focus Summary (one item per line — shown with • bullets)</span>
+          <textarea id="pFocus" rows="3"></textarea>
+        </label>
+
+        <label class="field">
+          <span>Rotating Hero Highlights (one phrase per line)</span>
+          <textarea id="pRotating" rows="3"></textarea>
+        </label>
+
+        <div class="form-row">
+          <label class="field"><span>Location</span><input type="text" id="pLocation" /></label>
+          <label class="field"><span>Phone Number</span><input type="text" id="pPhone" /></label>
+        </div>
+
+        <div class="form-row">
+          <label class="field"><span>Email Address</span><input type="email" id="pEmail" /></label>
+          <label class="field"><span>Instagram Handle</span><input type="text" id="pIgHandle" /></label>
+        </div>
+
+        <label class="field"><span>Instagram URL</span><input type="url" id="pIgUrl" /></label>
+        <label class="field"><span>Contact Closing Note</span><input type="text" id="pClosing" /></label>
+      </div>
+    </section>
+
+    <!-- ── TAB 2: ABOUT & OPPORTUNITIES ──────────────────────────────────── -->
+    <section class="tab-panel" id="tab-about" hidden>
+      <div class="builder-grid">
+        <div class="card builder-card">
+          <div class="repeater-head">
+            <h2 class="card-kicker" style="margin:0;">About Me Paragraphs</h2>
+            <button type="button" class="mini-btn" id="addParagraphBtn">+ Add Paragraph</button>
+          </div>
+          <div id="aboutParagraphsList" style="display:grid; gap:12px;"></div>
+        </div>
+
+        <div style="display:grid; gap:20px;">
+          <div class="card builder-card">
+            <div class="repeater-head">
+              <h2 class="card-kicker" style="margin:0;">Quick Snapshot Facts</h2>
+              <button type="button" class="mini-btn" id="addFactBtn">+ Add Fact</button>
+            </div>
+            <div id="quickFactsList" style="display:grid; gap:10px;"></div>
+          </div>
+
+          <div class="card builder-card">
+            <h2 class="card-kicker" style="margin:0;">Open to Volunteering Opportunities</h2>
+            <label class="field">
+              <span>One opportunity per line</span>
+              <textarea id="opportunitiesBox" rows="5"></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TAB 3: EXPERIENCES & CERTIFICATES ─────────────────────────────── -->
+    <section class="tab-panel" id="tab-experiences" hidden>
+      <div class="builder-grid">
+        <form id="tileForm" class="card builder-card">
+          <div class="repeater-head">
+            <h2 class="card-kicker" style="margin:0;" id="tileFormHeading">New Experience Tile</h2>
+            <button type="button" class="mini-btn" id="cancelEditTileBtn" hidden>Cancel Edit</button>
+          </div>
+
+          <div class="form-row">
+            <label class="field">
+              <span>Event Title *</span>
+              <input type="text" id="fTitle" placeholder="e.g. Summer Anime Fest – Bhubaneswar" required />
+            </label>
+            <label class="field">
+              <span>Organisation</span>
+              <input type="text" id="fOrg" placeholder="e.g. Katha & Kaudi" />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="field">
+              <span>Your Role</span>
+              <input type="text" id="fRole" placeholder="e.g. Event Volunteer | Media" />
+            </label>
+            <label class="field">
+              <span>Location / Venue</span>
+              <input type="text" id="fLocation" placeholder="e.g. Loka Cafe" />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="field">
+              <span>Date / Label</span>
+              <input type="text" id="fDate" placeholder="e.g. January 2027" />
+            </label>
+            <label class="field">
+              <span>Card Accent Color</span>
+              <select id="fTone">
+                <option value="amber">Amber Gold</option>
+                <option value="emerald">Emerald Green</option>
+                <option value="violet">Violet</option>
+                <option value="warm">Warm Orange</option>
+                <option value="slate">Slate Blue</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="field">
+            <span>Filter Categories</span>
+            <div class="check-group">
+              <label class="check-pill"><input type="checkbox" name="cat" value="volunteering" checked /> Volunteering</label>
+              <label class="check-pill"><input type="checkbox" name="cat" value="tech" /> Tech Team</label>
+              <label class="check-pill"><input type="checkbox" name="cat" value="internship" /> Internship</label>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Short Summary</span>
+            <textarea id="fSummary" rows="2" placeholder="One or two sentences about what you did..."></textarea>
+          </label>
+
+          <label class="field">
+            <span>Bullet Highlights (one per line, optional)</span>
+            <textarea id="fHighlights" rows="3" placeholder="Helped with setup and coordination&#10;Captured photos and videos"></textarea>
+          </label>
+
+          <label class="field">
+            <span>Tags (comma-separated, optional)</span>
+            <input type="text" id="fTags" placeholder="e.g. Organising, Photos & Videos, Live Event" />
+          </label>
+
+          <div class="file-row">
+            <label class="field">
+              <span>Event Photos (keep each under ~3 MB; uploaded to <code>pics/events/</code>)</span>
+              <input type="file" id="fPhotosInput" accept="image/*" multiple />
+            </label>
+            <div class="photo-chip-list" id="selectedPhotosList"></div>
+          </div>
+
+          <div class="file-row">
+            <label class="check-pill" style="width:fit-content;">
+              <input type="checkbox" id="fHasCert" /> Include a Certificate of Appreciation
+            </label>
+            <div class="cert-fields" id="certFields" hidden>
+              <label class="field">
+                <span>Certificate Image (uploaded to <code>pics/certificates/</code>)</span>
+                <input type="file" id="fCertInput" accept="image/*" />
+              </label>
+              <p class="drop-note" id="fCertCurrentPath" style="margin:0;"></p>
+              <div class="form-row">
+                <label class="field">
+                  <span>Certificate Issuer</span>
+                  <input type="text" id="fCertIssuer" placeholder="e.g. Riseway Studio" />
+                </label>
+                <label class="field">
+                  <span>Fallback Style</span>
+                  <select id="fCertStyle">
+                    <option value="riseway">Crisp White Editorial</option>
+                    <option value="animetro">Dark Charcoal &amp; Gold</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field">
+                <span>Certificate Description</span>
+                <input type="text" id="fCertDesc" placeholder="Short citation text..." />
+              </label>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary" id="saveTileBtn">+ Add Experience Tile</button>
+            <button type="button" class="btn btn-secondary" id="resetFormBtn">Clear Form</button>
+          </div>
+        </form>
+
+        <div style="display:grid; gap:20px;">
+          <div class="card">
+            <h2 class="card-kicker" style="margin:0 0 14px;">Live Tile Preview</h2>
+            <div id="livePreview"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-kicker" style="margin:0 0 12px;">Current Tiles (<span id="tileCount">0</span>)</h2>
+            <div class="tile-list" id="tileList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TAB 4: SKILLS & ROLES ─────────────────────────────────────────── -->
+    <section class="tab-panel" id="tab-skills" hidden>
+      <div class="builder-grid">
+        <div class="card builder-card">
+          <div class="repeater-head">
+            <h2 class="card-kicker" style="margin:0;">Skills &amp; Strengths</h2>
+            <button type="button" class="mini-btn" id="addSkillBtn">+ Add Skill</button>
+          </div>
+          <div id="skillsEditorList" style="display:grid; gap:12px;"></div>
+        </div>
+
+        <div class="card builder-card">
+          <div class="repeater-head">
+            <h2 class="card-kicker" style="margin:0;">Preferred Volunteering Roles</h2>
+            <button type="button" class="mini-btn" id="addRoleBtn">+ Add Role</button>
+          </div>
+          <label class="field">
+            <span>Section Subtitle Note</span>
+            <input type="text" id="rolesNoteInput" />
+          </label>
+          <div id="rolesEditorList" style="display:grid; gap:12px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TAB 5: AVAILABILITY ───────────────────────────────────────────── -->
+    <section class="tab-panel" id="tab-availability" hidden>
+      <div class="card builder-card" style="max-width:760px;">
+        <h2 class="card-kicker" style="margin:0;">Availability Statement</h2>
+        <label class="field">
+          <span>Status Heading</span>
+          <input type="text" id="availStatus" />
+        </label>
+        <label class="field">
+          <span>Description</span>
+          <textarea id="availDesc" rows="5"></textarea>
+        </label>
+      </div>
+    </section>
+
+    <div class="card export-bar">
+      <div>
+        <strong style="display:block;">
+          Publish your updates live
+          <span class="pending-badge" id="pendingBadge" hidden></span>
+        </strong>
+        <span style="font-size:0.85rem; color:var(--text-muted);">
+          Commits directly to GitHub via your verified session — Vercel auto-redeploys in ~20–30 seconds.
+        </span>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary" id="downloadDataBtn">Download Backup</button>
+        <button type="button" class="btn btn-primary" id="publishBtn">Publish Changes ↑</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      let state = {
+        profile: {},
+        about: { paragraphs: [], quickFacts: [] },
+        opportunities: [],
+        experiences: [],
+        skills: [],
+        preferredRolesNote: "",
+        preferredRoles: [],
+        availability: {}
+      };
+      const pendingFiles = new Map();
+      let hasUnsavedChanges = false;
+      let pickedPhotos = [];
+      let pickedCert = null;
+      let editingTileIdx = null;
+
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => Array.from(document.querySelectorAll(s));
+      const esc = (s) =>
+        String(s ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+
+      function toast(msg) {
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        $("#toastContainer").appendChild(el);
+        setTimeout(() => el.remove(), 2600);
+      }
+
+      function setLog(text, append = false) {
+        const log = $("#publishLog");
+        log.hidden = false;
+        log.textContent = append ? `${log.textContent}\n${text}` : text;
+      }
+
+      function markDirty() {
+        hasUnsavedChanges = true;
+        updatePendingBadge();
+      }
+
+      function updatePendingBadge() {
+        const badge = $("#pendingBadge");
+        const parts = [];
+        if (pendingFiles.size > 0) parts.push(`${pendingFiles.size} image${pendingFiles.size === 1 ? "" : "s"}`);
+        if (hasUnsavedChanges) parts.push("unsaved edits");
+        badge.hidden = !parts.length;
+        badge.textContent = parts.join(" + ");
+      }
+
+      function slugify(str) {
+        return String(str || "event").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || `event-${Date.now()}`;
+      }
+
+      function safeFileName(name) {
+        return name.trim().replace(/[^A-Za-z0-9._-]+/g, "-");
+      }
+
+      function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const s = String(reader.result || "");
+            resolve(s.includes(",") ? s.split(",")[1] : s);
+          };
+          reader.onerror = () => reject(new Error(`Failed to read ${file.name}`));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function textToBase64(text) {
+        const bytes = new TextEncoder().encode(text);
+        let bin = "";
+        bytes.forEach((b) => (bin += String.fromCharCode(b)));
+        return btoa(bin);
+      }
+
+      function generateDataJs() {
+        return `/**\n * PRASAD KUMAR PANDA — PORTFOLIO DATA\n * Updated via authenticated portfolio editor\n */\n\nwindow.PORTFOLIO_DATA = ${JSON.stringify(state, null, 2)};\n`;
+      }
+
+      // ── Tabs ───────────────────────────────────────────────────────────
+      $$(".editor-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $$(".editor-tab").forEach((b) => b.classList.remove("active"));
+          $$(".tab-panel").forEach((p) => (p.hidden = true));
+          btn.classList.add("active");
+          $(`#tab-${btn.dataset.tab}`).hidden = false;
+        });
+      });
+
+      // ── Server API Calls ───────────────────────────────────────────────
+      async function loadFromServer() {
+        try {
+          setLog("Loading live portfolio data from GitHub...");
+          const res = await fetch("/api/load", { credentials: "same-origin" });
+          if (res.status === 401) {
+            window.location.href = "/admin.html";
+            return;
+          }
+          const json = await res.json();
+          if (!res.ok) throw new Error(json.error || "Failed to load data.");
+          state = json.data;
+          hasUnsavedChanges = false;
+          $("#signedInLabel").textContent = `Signed in as ${json.email} · Connected to GitHub`;
+          hydrateAllEditors();
+          updatePendingBadge();
+          $("#publishLog").hidden = true;
+          toast("Loaded latest portfolio data!");
+        } catch (err) {
+          setLog(`Error loading data: ${err.message}`);
+          toast(`Load failed: ${err.message}`);
+        }
+      }
+
+      async function publishChanges() {
+        const btn = $("#publishBtn");
+        btn.disabled = true;
+        btn.textContent = "Publishing...";
+        try {
+          setLog("Starting publish...");
+
+          for (const [repoPath, file] of pendingFiles.entries()) {
+            if (file.size > 3.2 * 1024 * 1024) {
+              throw new Error(`${file.name} is over 3.2 MB. Please compress it first.`);
+            }
+            setLog(`Uploading ${repoPath}...`, true);
+            const contentBase64 = await fileToBase64(file);
+            const res = await fetch("/api/publish", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              credentials: "same-origin",
+              body: JSON.stringify({
+                path: repoPath,
+                contentBase64,
+                message: `Upload ${repoPath}`
+              })
+            });
+            if (res.status === 401) {
+              window.location.href = "/admin.html";
+              return;
+            }
+            const json = await res.json();
+            if (!res.ok) throw new Error(json.error || `Failed uploading ${repoPath}`);
+          }
+          pendingFiles.clear();
+
+          setLog("Updating js/data.js...", true);
+          const res = await fetch("/api/publish", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({
+              path: "js/data.js",
+              contentBase64: textToBase64(generateDataJs()),
+              message: "Update portfolio content via owner editor"
+            })
+          });
+          if (res.status === 401) {
+            window.location.href = "/admin.html";
+            return;
+          }
+          const json = await res.json();
+          if (!res.ok) throw new Error(json.error || "Failed updating js/data.js");
+
+          hasUnsavedChanges = false;
+          updatePendingBadge();
+          setLog("Published! Vercel is redeploying your live site (~20–30 seconds).", true);
+          toast("Published live!");
+        } catch (err) {
+          setLog(`Error: ${err.message}`, true);
+          toast(`Publish failed: ${err.message}`);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Publish Changes ↑";
+        }
+      }
+
+      // ── Tab 1: Profile ─────────────────────────────────────────────────
+      function renderProfileEditor() {
+        const p = state.profile || {};
+        $("#pFirstName").value = p.firstName || "";
+        $("#pLastName").value = p.lastName || "";
+        $("#pInitials").value = p.initials || "";
+        $("#pLabel").value = p.label || "";
+        $("#pStatusBadge").value = p.statusBadge || "";
+        $("#pTagline").value = p.tagline || "";
+        $("#pFocus").value = (p.focusSummary || []).join("\n");
+        $("#pRotating").value = (p.rotatingHighlights || []).join("\n");
+        $("#pLocation").value = p.location || "";
+        $("#pPhone").value = p.phone || "";
+        $("#pEmail").value = p.email || "";
+        $("#pIgHandle").value = p.instagramHandle || "";
+        $("#pIgUrl").value = p.instagramUrl || "";
+        $("#pClosing").value = p.closingNote || "";
+        $("#pAvatarPath").textContent = `Current path: ${p.avatarImage || "pics/profile/avatar.jpg"}`;
+        renderAvatarPreview(p.avatarImage ? `/${p.avatarImage.replace(/^\/+/, "")}` : "", p.initials || "PK");
+      }
+
+      function renderAvatarPreview(src, initials) {
+        const box = $("#avatarPreviewBox");
+        box.textContent = initials;
+        if (!src) return;
+        const img = new Image();
+        img.onload = () => {
+          box.innerHTML = "";
+          box.appendChild(img);
+        };
+        img.src = src;
+      }
+
+      function bindProfileInputs() {
+        const sync = () => {
+          const p = state.profile;
+          p.firstName = $("#pFirstName").value.trim();
+          p.lastName = $("#pLastName").value.trim();
+          p.fullName = `${p.firstName} ${p.lastName}`.trim();
+          p.initials = $("#pInitials").value.trim();
+          p.label = $("#pLabel").value.trim();
+          p.statusBadge = $("#pStatusBadge").value.trim();
+          p.tagline = $("#pTagline").value.trim();
+          p.focusSummary = $("#pFocus").value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+          p.rotatingHighlights = $("#pRotating").value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+          p.location = $("#pLocation").value.trim();
+          p.phone = $("#pPhone").value.trim();
+          p.email = $("#pEmail").value.trim();
+          p.instagramHandle = $("#pIgHandle").value.trim();
+          p.instagramUrl = $("#pIgUrl").value.trim();
+          p.closingNote = $("#pClosing").value.trim();
+          markDirty();
+        };
+        ["pFirstName", "pLastName", "pInitials", "pLabel", "pStatusBadge", "pTagline", "pFocus", "pRotating", "pLocation", "pPhone", "pEmail", "pIgHandle", "pIgUrl", "pClosing"].forEach((id) => {
+          $(`#${id}`).addEventListener("input", sync);
+        });
+        $("#pAvatarInput").addEventListener("change", (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const name = safeFileName(file.name);
+          const repoPath = `pics/profile/${name}`;
+          state.profile.avatarImage = repoPath;
+          pendingFiles.set(repoPath, file);
+          $("#pAvatarPath").textContent = `Queued upload: ${repoPath}`;
+          renderAvatarPreview(URL.createObjectURL(file), state.profile.initials || "PK");
+          markDirty();
+          toast("Profile pic queued!");
+        });
+      }
+
+      // ── Tab 2: About ───────────────────────────────────────────────────
+      function renderAboutEditor() {
+        const pList = $("#aboutParagraphsList");
+        pList.innerHTML = (state.about.paragraphs || [])
+          .map(
+            (text, idx) => `
+          <div class="repeater-item">
+            <div class="repeater-head">
+              <strong style="font-size:0.82rem; color:var(--accent);">Paragraph ${idx + 1}</strong>
+              <button type="button" class="mini-btn mini-btn-danger" data-del-para="${idx}">Remove</button>
+            </div>
+            <textarea rows="3" data-para-idx="${idx}">${esc(text)}</textarea>
+          </div>`
+          )
+          .join("");
+        pList.querySelectorAll("[data-para-idx]").forEach((ta) =>
+          ta.addEventListener("input", () => {
+            state.about.paragraphs[Number(ta.dataset.paraIdx)] = ta.value;
+            markDirty();
+          })
+        );
+        pList.querySelectorAll("[data-del-para]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            state.about.paragraphs.splice(Number(btn.dataset.delPara), 1);
+            markDirty();
+            renderAboutEditor();
+          })
+        );
+
+        const fList = $("#quickFactsList");
+        fList.innerHTML = (state.about.quickFacts || [])
+          .map(
+            (f, idx) => `
+          <div class="repeater-item">
+            <div class="repeater-head">
+              <strong style="font-size:0.8rem; color:var(--accent);">Fact ${idx + 1}</strong>
+              <button type="button" class="mini-btn mini-btn-danger" data-del-fact="${idx}">Remove</button>
+            </div>
+            <div class="form-row">
+              <input type="text" placeholder="Label" value="${esc(f.label)}" data-fact-label="${idx}" />
+              <input type="text" placeholder="Value" value="${esc(f.value)}" data-fact-value="${idx}" />
+            </div>
+          </div>`
+          )
+          .join("");
+        fList.querySelectorAll("[data-fact-label]").forEach((inp) =>
+          inp.addEventListener("input", () => {
+            state.about.quickFacts[Number(inp.dataset.factLabel)].label = inp.value;
+            markDirty();
+          })
+        );
+        fList.querySelectorAll("[data-fact-value]").forEach((inp) =>
+          inp.addEventListener("input", () => {
+            state.about.quickFacts[Number(inp.dataset.factValue)].value = inp.value;
+            markDirty();
+          })
+        );
+        fList.querySelectorAll("[data-del-fact]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            state.about.quickFacts.splice(Number(btn.dataset.delFact), 1);
+            markDirty();
+            renderAboutEditor();
+          })
+        );
+
+        $("#opportunitiesBox").value = (state.opportunities || []).join("\n");
+      }
+
+      // ── Tab 3: Experiences ─────────────────────────────────────────────
+      function buildCurrentTile() {
+        const title = $("#fTitle").value.trim() || "Your Event Title";
+        const org = $("#fOrg").value.trim() || "Organiser";
+        const role = $("#fRole").value.trim() || "Event Volunteer";
+        const location = $("#fLocation").value.trim() || "Venue";
+        const dateLabel = $("#fDate").value.trim() || "Event Experience";
+        const tone = $("#fTone").value;
+        const summary = $("#fSummary").value.trim() || "Describe what you did at this event.";
+        const highlights = $("#fHighlights").value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        const tags = $("#fTags").value.split(",").map((t) => t.trim()).filter(Boolean);
+        const categories = $$('input[name="cat"]:checked').map((i) => i.value);
+        if (!categories.length) categories.push("volunteering");
+
+        const coverImage = pickedPhotos[0]?.path || "";
+        const hasCert = $("#fHasCert").checked;
+        const existingId = editingTileIdx !== null ? state.experiences[editingTileIdx]?.id : null;
+
+        return {
+          id: existingId || slugify(title),
+          title,
+          organization: org,
+          role,
+          dateLabel,
+          location,
+          categories,
+          badge: hasCert ? "Certificate of Appreciation" : "Live Event",
+          summary,
+          highlights: highlights.length ? highlights : [summary],
+          tags: tags.length ? tags : ["Live Event"],
+          coverImage,
+          photos: pickedPhotos.map((p) => ({ src: p.path, caption: title })),
+          certificate: hasCert
+            ? {
+                title: `Certificate of Appreciation — ${title}`,
+                issuer: $("#fCertIssuer").value.trim() || org,
+                recipient: state.profile.fullName,
+                dateLabel,
+                description:
+                  $("#fCertDesc").value.trim() ||
+                  `In appreciation of volunteering and contributing to ${title}.`,
+                signature: $("#fCertIssuer").value.trim() || org,
+                style: $("#fCertStyle").value,
+                image: pickedCert?.path || ""
+              }
+            : null,
+          placeholderTone: tone,
+          placeholderLabel: `${title.split("–")[0].trim()} • ${location}`
+        };
+      }
+
+      function resetTileForm() {
+        editingTileIdx = null;
+        $("#tileForm").reset();
+        $("#certFields").hidden = true;
+        $("#fCertCurrentPath").textContent = "";
+        $("#tileFormHeading").textContent = "New Experience Tile";
+        $("#saveTileBtn").textContent = "+ Add Experience Tile";
+        $("#cancelEditTileBtn").hidden = true;
+        pickedPhotos = [];
+        pickedCert = null;
+        renderPhotoChips();
+        renderTilePreview();
+      }
+
+      function loadTileIntoForm(idx) {
+        const e = state.experiences[idx];
+        if (!e) return;
+        editingTileIdx = idx;
+        $("#tileFormHeading").textContent = `Editing: ${e.title}`;
+        $("#saveTileBtn").textContent = "Save Tile Changes";
+        $("#cancelEditTileBtn").hidden = false;
+        $("#fTitle").value = e.title || "";
+        $("#fOrg").value = e.organization || "";
+        $("#fRole").value = e.role || "";
+        $("#fLocation").value = e.location || "";
+        $("#fDate").value = e.dateLabel || "";
+        $("#fTone").value = e.placeholderTone || "amber";
+        $("#fSummary").value = e.summary || "";
+        $("#fHighlights").value = (e.highlights || []).join("\n");
+        $("#fTags").value = (e.tags || []).join(", ");
+        $$('input[name="cat"]').forEach((cb) => (cb.checked = (e.categories || []).includes(cb.value)));
+
+        pickedPhotos = (e.photos || []).map((ph) => ({
+          name: ph.src.split("/").pop(),
+          path: ph.src,
+          file: null,
+          previewUrl: `/${ph.src.replace(/^\/+/, "")}`
+        }));
+        if (!pickedPhotos.length && e.coverImage) {
+          pickedPhotos.push({
+            name: e.coverImage.split("/").pop(),
+            path: e.coverImage,
+            file: null,
+            previewUrl: `/${e.coverImage.replace(/^\/+/, "")}`
+          });
+        }
+
+        if (e.certificate) {
+          $("#fHasCert").checked = true;
+          $("#certFields").hidden = false;
+          $("#fCertIssuer").value = e.certificate.issuer || "";
+          $("#fCertStyle").value = e.certificate.style || "riseway";
+          $("#fCertDesc").value = e.certificate.description || "";
+          pickedCert = e.certificate.image
+            ? { name: e.certificate.image.split("/").pop(), path: e.certificate.image, file: null, previewUrl: `/${e.certificate.image.replace(/^\/+/, "")}` }
+            : null;
+          $("#fCertCurrentPath").textContent = e.certificate.image ? `Current: ${e.certificate.image}` : "";
+        } else {
+          $("#fHasCert").checked = false;
+          $("#certFields").hidden = true;
+          pickedCert = null;
+          $("#fCertCurrentPath").textContent = "";
+        }
+        renderPhotoChips();
+        renderTilePreview();
+        $("#tileForm").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function renderPhotoChips() {
+        const list = $("#selectedPhotosList");
+        if (!pickedPhotos.length) {
+          list.innerHTML = `<span style="font-size:0.78rem; color:var(--text-subtle);">No photos selected yet.</span>`;
+          return;
+        }
+        list.innerHTML = pickedPhotos
+          .map(
+            (p, idx) => `
+          <span class="photo-chip">
+            <span>${idx === 0 ? "Cover: " : ""}${esc(p.name)}</span>
+            <button type="button" data-remove-photo="${idx}" aria-label="Remove">×</button>
+          </span>`
+          )
+          .join("");
+        list.querySelectorAll("[data-remove-photo]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            pickedPhotos.splice(Number(btn.dataset.removePhoto), 1);
+            renderPhotoChips();
+            renderTilePreview();
+          })
+        );
+      }
+
+      function renderTilePreview() {
+        const tile = buildCurrentTile();
+        const coverSrc = tile.certificate ? pickedCert?.previewUrl : pickedPhotos[0]?.previewUrl;
+        const coverImg = coverSrc
+          ? `<img src="${esc(coverSrc)}" alt="" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;${tile.certificate ? "object-position:center top;" : ""}" />`
+          : "";
+
+        $("#livePreview").innerHTML = `
+          <div class="card exp-card" style="cursor:default; transform:none;">
+            <div class="exp-cover ${tile.certificate ? "exp-cover-cert" : ""}" data-tone="${esc(tile.placeholderTone)}">
+              ${coverImg}
+              <div class="exp-cover-content">
+                <span class="exp-badge">${esc(tile.badge)}</span>
+                <span class="exp-cover-label">${esc(tile.placeholderLabel)}</span>
+              </div>
+            </div>
+            <div class="exp-body">
+              <div class="exp-meta-line">
+                <span>${esc(tile.organization)}</span>
+                <span>${esc(tile.dateLabel)}</span>
+              </div>
+              <h3 class="exp-title">${esc(tile.title)}</h3>
+              <p class="exp-role">${esc(tile.role)}</p>
+              <p class="exp-summary">${esc(tile.summary)}</p>
+              <div class="tag-row">
+                ${tile.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
+              </div>
+              <div class="exp-footer">
+                <span>${tile.certificate ? "View certificate & details" : "View photos & details"}</span>
+                <span>→</span>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function renderTileList() {
+        $("#tileCount").textContent = String((state.experiences || []).length);
+        $("#tileList").innerHTML = (state.experiences || [])
+          .map(
+            (e, idx) => `
+          <div class="tile-row">
+            <div style="min-width:0;">
+              <div class="tile-row-title">${esc(e.title)}</div>
+              <div class="tile-row-sub">${esc(e.organization)} · ${esc(e.dateLabel)}${e.certificate ? " · Certificate" : ""}</div>
+            </div>
+            <div class="tile-row-actions">
+              <button type="button" class="mini-btn" data-edit-tile="${idx}">Edit</button>
+              <button type="button" class="mini-btn" data-move-up="${idx}" title="Move up">↑</button>
+              <button type="button" class="mini-btn" data-move-down="${idx}" title="Move down">↓</button>
+              <button type="button" class="mini-btn mini-btn-danger" data-delete-tile="${idx}">Delete</button>
+            </div>
+          </div>`
+          )
+          .join("");
+
+        $("#tileList").querySelectorAll("[data-edit-tile]").forEach((b) =>
+          b.addEventListener("click", () => loadTileIntoForm(Number(b.dataset.editTile)))
+        );
+        $("#tileList").querySelectorAll("[data-move-up]").forEach((b) =>
+          b.addEventListener("click", () => {
+            const i = Number(b.dataset.moveUp);
+            if (i <= 0) return;
+            [state.experiences[i - 1], state.experiences[i]] = [state.experiences[i], state.experiences[i - 1]];
+            markDirty();
+            renderTileList();
+          })
+        );
+        $("#tileList").querySelectorAll("[data-move-down]").forEach((b) =>
+          b.addEventListener("click", () => {
+            const i = Number(b.dataset.moveDown);
+            if (i >= state.experiences.length - 1) return;
+            [state.experiences[i + 1], state.experiences[i]] = [state.experiences[i], state.experiences[i + 1]];
+            markDirty();
+            renderTileList();
+          })
+        );
+        $("#tileList").querySelectorAll("[data-delete-tile]").forEach((b) =>
+          b.addEventListener("click", () => {
+            state.experiences.splice(Number(b.dataset.deleteTile), 1);
+            markDirty();
+            renderTileList();
+            toast("Tile deleted — publish to save!");
+          })
+        );
+      }
+
+      // ── Tab 4: Skills & Roles ──────────────────────────────────────────
+      function renderSkillsEditor() {
+        const iconOpts = ["users", "compass", "monitor", "sparkles", "shield", "check"];
+        const sList = $("#skillsEditorList");
+        sList.innerHTML = (state.skills || [])
+          .map(
+            (s, idx) => `
+          <div class="repeater-item">
+            <div class="repeater-head">
+              <strong style="font-size:0.8rem; color:var(--accent);">Skill ${idx + 1}</strong>
+              <button type="button" class="mini-btn mini-btn-danger" data-del-skill="${idx}">Remove</button>
+            </div>
+            <div class="form-row">
+              <input type="text" value="${esc(s.title)}" placeholder="Title" data-skill-title="${idx}" />
+              <select data-skill-icon="${idx}">
+                ${iconOpts.map((ic) => `<option value="${ic}" ${s.icon === ic ? "selected" : ""}>Icon: ${ic}</option>`).join("")}
+              </select>
+            </div>
+            <input type="text" value="${esc(s.description)}" placeholder="Description" data-skill-desc="${idx}" />
+          </div>`
+          )
+          .join("");
+        sList.querySelectorAll("[data-skill-title]").forEach((i) =>
+          i.addEventListener("input", () => {
+            state.skills[Number(i.dataset.skillTitle)].title = i.value;
+            markDirty();
+          })
+        );
+        sList.querySelectorAll("[data-skill-icon]").forEach((i) =>
+          i.addEventListener("change", () => {
+            state.skills[Number(i.dataset.skillIcon)].icon = i.value;
+            markDirty();
+          })
+        );
+        sList.querySelectorAll("[data-skill-desc]").forEach((i) =>
+          i.addEventListener("input", () => {
+            state.skills[Number(i.dataset.skillDesc)].description = i.value;
+            markDirty();
+          })
+        );
+        sList.querySelectorAll("[data-del-skill]").forEach((b) =>
+          b.addEventListener("click", () => {
+            state.skills.splice(Number(b.dataset.delSkill), 1);
+            markDirty();
+            renderSkillsEditor();
+          })
+        );
+
+        $("#rolesNoteInput").value = state.preferredRolesNote || "";
+        const rList = $("#rolesEditorList");
+        rList.innerHTML = (state.preferredRoles || [])
+          .map(
+            (r, idx) => `
+          <div class="repeater-item">
+            <div class="repeater-head">
+              <strong style="font-size:0.8rem; color:var(--accent);">Role ${idx + 1}</strong>
+              <button type="button" class="mini-btn mini-btn-danger" data-del-role="${idx}">Remove</button>
+            </div>
+            <div class="form-row">
+              <input type="text" value="${esc(r.title)}" placeholder="Role Title" data-role-title="${idx}" />
+              <input type="text" value="${esc(r.fitLabel)}" placeholder="Fit Label" data-role-fit="${idx}" />
+            </div>
+            <input type="text" value="${esc(r.shortDesc)}" placeholder="Short description" data-role-short="${idx}" />
+            <textarea rows="3" placeholder="Bullets (one per line)" data-role-details="${idx}">${esc((r.details || []).join("\n"))}</textarea>
+          </div>`
+          )
+          .join("");
+        rList.querySelectorAll("[data-role-title]").forEach((i) =>
+          i.addEventListener("input", () => {
+            state.preferredRoles[Number(i.dataset.roleTitle)].title = i.value;
+            markDirty();
+          })
+        );
+        rList.querySelectorAll("[data-role-fit]").forEach((i) =>
+          i.addEventListener("input", () => {
+            state.preferredRoles[Number(i.dataset.roleFit)].fitLabel = i.value;
+            markDirty();
+          })
+        );
+        rList.querySelectorAll("[data-role-short]").forEach((i) =>
+          i.addEventListener("input", () => {
+            state.preferredRoles[Number(i.dataset.roleShort)].shortDesc = i.value;
+            markDirty();
+          })
+        );
+        rList.querySelectorAll("[data-role-details]").forEach((i) =>
+          i.addEventListener("input", () => {
+            state.preferredRoles[Number(i.dataset.roleDetails)].details = i.value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+            markDirty();
+          })
+        );
+        rList.querySelectorAll("[data-del-role]").forEach((b) =>
+          b.addEventListener("click", () => {
+            state.preferredRoles.splice(Number(b.dataset.delRole), 1);
+            markDirty();
+            renderSkillsEditor();
+          })
+        );
+      }
+
+      function renderAvailabilityEditor() {
+        $("#availStatus").value = state.availability?.status || "";
+        $("#availDesc").value = state.availability?.description || "";
+      }
+
+      function hydrateAllEditors() {
+        renderProfileEditor();
+        renderAboutEditor();
+        renderPhotoChips();
+        renderTilePreview();
+        renderTileList();
+        renderSkillsEditor();
+        renderAvailabilityEditor();
+      }
+
+      // ── Bindings ───────────────────────────────────────────────────────
+      bindProfileInputs();
+
+      $("#signOutBtn").addEventListener("click", async () => {
+        await fetch("/api/auth", { method: "DELETE", credentials: "same-origin" });
+        window.location.href = "/admin.html";
+      });
+      $("#reloadBtn").addEventListener("click", loadFromServer);
+
+      $("#addParagraphBtn").addEventListener("click", () => {
+        state.about.paragraphs.push("");
+        markDirty();
+        renderAboutEditor();
+      });
+      $("#addFactBtn").addEventListener("click", () => {
+        state.about.quickFacts.push({ label: "", value: "" });
+        markDirty();
+        renderAboutEditor();
+      });
+      $("#opportunitiesBox").addEventListener("input", () => {
+        state.opportunities = $("#opportunitiesBox").value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+        markDirty();
+      });
+
+      $("#tileForm").addEventListener("input", renderTilePreview);
+      $("#fHasCert").addEventListener("change", (e) => {
+        $("#certFields").hidden = !e.target.checked;
+        renderTilePreview();
+      });
+      $("#fPhotosInput").addEventListener("change", (e) => {
+        Array.from(e.target.files || []).forEach((file) => {
+          const name = safeFileName(file.name);
+          pickedPhotos.push({ name, path: `pics/events/${name}`, file, previewUrl: URL.createObjectURL(file) });
+        });
+        e.target.value = "";
+        renderPhotoChips();
+        renderTilePreview();
+      });
+      $("#fCertInput").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const name = safeFileName(file.name);
+        pickedCert = { name, path: `pics/certificates/${name}`, file, previewUrl: URL.createObjectURL(file) };
+        $("#fCertCurrentPath").textContent = `Queued upload: pics/certificates/${name}`;
+        renderTilePreview();
+      });
+      $("#tileForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const tile = buildCurrentTile();
+        pickedPhotos.forEach((p) => {
+          if (p.file) pendingFiles.set(p.path, p.file);
+        });
+        if (tile.certificate && pickedCert?.file) {
+          pendingFiles.set(pickedCert.path, pickedCert.file);
+        }
+        if (editingTileIdx !== null) {
+          state.experiences[editingTileIdx] = tile;
+          toast(`Updated "${tile.title}"!`);
+        } else {
+          state.experiences.push(tile);
+          toast(`Added "${tile.title}"!`);
+        }
+        markDirty();
+        resetTileForm();
+        renderTileList();
+      });
+      $("#resetFormBtn").addEventListener("click", resetTileForm);
+      $("#cancelEditTileBtn").addEventListener("click", resetTileForm);
+
+      $("#addSkillBtn").addEventListener("click", () => {
+        state.skills.push({ title: "New Skill", description: "", icon: "sparkles" });
+        markDirty();
+        renderSkillsEditor();
+      });
+      $("#addRoleBtn").addEventListener("click", () => {
+        state.preferredRoles.push({ id: `role-${Date.now()}`, title: "New Role", shortDesc: "", details: [], fitLabel: "" });
+        markDirty();
+        renderSkillsEditor();
+      });
+      $("#rolesNoteInput").addEventListener("input", () => {
+        state.preferredRolesNote = $("#rolesNoteInput").value;
+        markDirty();
+      });
+
+      $("#availStatus").addEventListener("input", () => {
+        state.availability.status = $("#availStatus").value;
+        markDirty();
+      });
+      $("#availDesc").addEventListener("input", () => {
+        state.availability.description = $("#availDesc").value;
+        markDirty();
+      });
+
+      $("#downloadDataBtn").addEventListener("click", () => {
+        const blob = new Blob([generateDataJs()], { type: "text/javascript;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "data.js";
+        a.click();
+        URL.revokeObjectURL(url);
+        toast("Backup downloaded!");
+      });
+      $("#publishBtn").addEventListener("click", publishChanges);
+
+      // Init
+      loadFromServer();
+    })();
+  </script>
+</body>
+</html>
