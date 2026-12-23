@@ -294,30 +294,6 @@ window.PORTFOLIO_DATA = {
       },
       "placeholderTone": "amber",
       "placeholderLabel": "Mela! Mela! Caravan"
-    },
-    {
-      "id": "jdhhf",
-      "title": "jdhhf",
-      "organization": "gdgd",
-      "role": "dgd",
-      "dateLabel": "gdgg",
-      "location": "gddg",
-      "categories": [
-        "volunteering"
-      ],
-      "badge": "Live Event",
-      "summary": "Describe what you did at this event.",
-      "highlights": [
-        "Describe what you did at this event."
-      ],
-      "tags": [
-        "Live Event"
-      ],
-      "coverImage": "",
-      "photos": [],
-      "certificate": null,
-      "placeholderTone": "amber",
-      "placeholderLabel": "jdhhf • gddg"
     }
   ],
   "skills": [
