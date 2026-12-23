@@ -273,7 +273,9 @@ window.PORTFOLIO_DATA = {
       "tags": [
         "AniMetro",
         "Community Supporter",
-        "Anime Event"
+        "Anime Event",
+        "Crowd Control",
+        "Backstage"
       ],
       "coverImage": "pics/events/mela-anime-japan-caravan.jpg",
       "photos": [
@@ -286,14 +288,14 @@ window.PORTFOLIO_DATA = {
         "title": "Certificate of Appreciation — Mela! Mela! Anime Japan Caravan",
         "issuer": "Riseway Studio",
         "recipient": "Prasad Kumar Panda",
-        "dateLabel": "AniMetro • Community Supporter",
+        "dateLabel": "Certificate Awarded",
         "description": "For volunteering in AniMetro and serving as a Community Supporter for Mela! Mela! Anime Japan Caravan.",
         "signature": "Riseway Studio",
         "style": "riseway",
         "image": "pics/certificates/mela-anime-japan-caravan.jpg"
       },
       "placeholderTone": "amber",
-      "placeholderLabel": "Mela! Mela! Caravan"
+      "placeholderLabel": "Mela! Mela! Anime Japan Caravan • Community Event"
     }
   ],
   "skills": [
